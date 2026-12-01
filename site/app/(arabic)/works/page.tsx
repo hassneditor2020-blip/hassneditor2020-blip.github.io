@@ -44,6 +44,15 @@ const playlists = [
     serviceEn: "Professional videography service",
     videos: [
       {
+        id: "HrvE1BFNqFQ",
+        thumbnailUrl: "https://i.ytimg.com/vi/HrvE1BFNqFQ/hqdefault.jpg",
+        titleAr: "مطعم وكافي دايموند عجمان | فيديو ترويجي سينمائي",
+        titleEn: "DIAMOND Restaurant & Cafe Ajman | Cinematic Promo Reel",
+        label: "RESTAURANT · CINEMATIC REEL",
+        descAr: "تصوير ومونتاج ريل ترويجي لمطعم وكافي دايموند في عجمان، يبرز أناقة المكان وتفاصيله وإطلالته البحرية بأسلوب سينمائي مناسب لمنصات التواصل.",
+        descEn: "A cinematic promotional reel for DIAMOND Restaurant & Cafe in Ajman, showcasing the venue’s elegance, visual details and waterfront setting in a concise social-ready format.",
+      },
+      {
         id: "FhfNrxrgLgE",
         thumbnailUrl: "https://i.ytimg.com/vi/FhfNrxrgLgE/maxresdefault.jpg",
         titleAr: "تصوير ومونتاج إعلان طعام سينمائي",
