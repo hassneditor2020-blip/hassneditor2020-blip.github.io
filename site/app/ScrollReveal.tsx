@@ -10,26 +10,33 @@ export default function ScrollReveal() {
     if (reducedMotion.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
 
     const animations = new Map<Element, Animation>();
-    let previousScrollY = window.scrollY;
-    let scrollingUp = false;
-    const trackDirection = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY !== previousScrollY) scrollingUp = currentScrollY < previousScrollY;
-      previousScrollY = currentScrollY;
-    };
-    window.addEventListener("scroll", trackDirection, { passive: true });
+    const lastStarted = new Map<Element, number>();
     const cardSelector = ".solution-card, .digital-project-card, .process-card, .client-review-card, .featured-reel-card, .trust-stat, .work-card, .service-card, .guide-card, .guides-grid > article, .industries-grid > article";
     const targets = new Set<Element>();
 
     const collectTargets = () => {
       const candidates = new Set<Element>();
+      const addTarget = (element: Element) => {
+        // Keep video players and raster previews out of animated/composited groups.
+        if (element.matches(".featured-reel-card, .work-card")) {
+          const copy = element.querySelector(".featured-reel-copy, .work-info");
+          if (copy) candidates.add(copy);
+          return;
+        }
+        if (element.matches("video, iframe, img, picture") || element.querySelector("video, iframe, img, picture")) {
+          const copy = element.querySelector(".featured-reel-copy, .work-info, .related-project-copy");
+          if (copy) candidates.add(copy);
+          return;
+        }
+        candidates.add(element);
+      };
       const sections = document.querySelectorAll("main.site section:not(.hero):not(.project-watch-stage), main.site > .home-work-shortcuts, main.site > .project-detail");
       sections.forEach((section) => {
         Array.from(section.children).forEach((child) => {
           const cards = child.querySelectorAll(cardSelector);
           if (child.matches("script, style, section, .hero") || child.querySelector("section")) return;
-          if (cards.length) cards.forEach((card) => candidates.add(card));
-          else if (!child.matches("iframe, video") && !child.querySelector("iframe, video")) candidates.add(child);
+          if (cards.length) cards.forEach(addTarget);
+          else addTarget(child);
         });
       });
       return candidates;
@@ -47,41 +54,42 @@ export default function ScrollReveal() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) {
           initiallyVisible.delete(entry.target);
-          animations.get(entry.target)?.cancel();
-          animations.delete(entry.target);
           return;
         }
-        if (initiallyVisible.has(entry.target) || reducedMotion.matches || entry.target.matches(":focus-within")) return;
+        const now = performance.now();
+        if (initiallyVisible.has(entry.target) || reducedMotion.matches || entry.target.matches(":focus-within") || animations.has(entry.target) || animations.size >= 8 || now - (lastStarted.get(entry.target) ?? -Infinity) < 750) return;
 
-        animations.get(entry.target)?.cancel();
+        // Opacity alone leaves layout and intersection geometry stationary.
         const animation = entry.target.animate(
           [
-            { opacity: 0.12, translate: scrollingUp ? "0 -18px" : "0 24px" },
-            { opacity: 1, translate: "0 0" },
+            { opacity: 0.4 },
+            { opacity: 1 },
           ],
           {
             id: "hassn-scroll-reveal",
-            duration: 700,
-            delay: Math.min(sequence++ * 55, 165),
+            duration: 480,
+            delay: Math.min(sequence++ * 35, 90),
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "backwards",
           },
         );
+        lastStarted.set(entry.target, now);
         animations.set(entry.target, animation);
         animation.onfinish = () => animations.delete(entry.target);
       });
-    }, { threshold: 0, rootMargin: "-16px 0px -24px 0px" });
+    }, { threshold: 0, rootMargin: "48px 0px 48px 0px" });
 
     targets.forEach((target) => observer.observe(target));
 
     // Portfolio filters and "load more" replace cards without changing the route.
-    const mutations = new MutationObserver(() => {
+    const refreshTargets = () => {
       const candidates = collectTargets();
       targets.forEach((target) => {
         if (!candidates.has(target)) {
           observer.unobserve(target);
           animations.get(target)?.cancel();
           animations.delete(target);
+          lastStarted.delete(target);
           initiallyVisible.delete(target);
           targets.delete(target);
         }
@@ -92,6 +100,14 @@ export default function ScrollReveal() {
           observer.observe(target);
         }
       });
+    };
+    let refreshFrame = 0;
+    const mutations = new MutationObserver((records) => {
+      if (refreshFrame || !records.some((record) => [...record.addedNodes, ...record.removedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE))) return;
+      refreshFrame = requestAnimationFrame(() => {
+        refreshFrame = 0;
+        refreshTargets();
+      });
     });
     const main = document.querySelector("main.site");
     if (main) mutations.observe(main, { childList: true, subtree: true });
@@ -99,9 +115,10 @@ export default function ScrollReveal() {
     const finishAll = () => {
       observer.disconnect();
       mutations.disconnect();
-      window.removeEventListener("scroll", trackDirection);
+      cancelAnimationFrame(refreshFrame);
       animations.forEach((animation) => animation.cancel());
       animations.clear();
+      lastStarted.clear();
     };
     const revealFocused = (event: FocusEvent) => {
       animations.forEach((animation, target) => {
