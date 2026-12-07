@@ -155,7 +155,7 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
         <div className="hero-copy">
           <p className="eyebrow">HASSN EDITOR · SINCE 2020</p>
           <p className="hero-kicker" aria-hidden="true">VISUAL STORIES <span> / </span> UAE &amp; BEYOND</p>
-          <h1>{en ? <>Videography &amp; Reels<br /><em>Professional video editing</em></> : <>تصوير فيديو وريلز<br /><em>ومونتاج احترافي</em></>}</h1>
+          <h1 className="hero-title">{en ? <>Videography &amp; Reels<br /><em>Professional video editing</em></> : <><span className="hero-title-lead">تصوير فيديو وريلز</span>{" "}<em className="hero-title-accent">ومونتاج احترافي</em></>}</h1>
           <p className="intro" id="about">
             {en
               ? <>I’m <Link prefetch={false} href="/en/about-hassn-editor" aria-label="View Hassn Hassn’s CV">Hassn Hassn</Link>. I create brand videos and Reels through filming, editing, motion graphics and AI production.</>
