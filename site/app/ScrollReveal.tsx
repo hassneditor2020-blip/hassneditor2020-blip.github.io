@@ -9,6 +9,7 @@ export default function ScrollReveal() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
 
+    const mobile = window.matchMedia("(max-width: 900px), (hover: none) and (pointer: coarse)").matches;
     const animations = new Map<Element, Animation>();
     const lastStarted = new Map<Element, number>();
     const cardSelector = ".solution-card, .digital-project-card, .process-card, .client-review-card, .featured-reel-card, .trust-stat, .work-card, .service-card, .guide-card, .guides-grid > article, .industries-grid > article";
@@ -56,19 +57,22 @@ export default function ScrollReveal() {
           initiallyVisible.delete(entry.target);
           return;
         }
+        // A touch device reveals each element once per page visit. Revisiting it
+        // never starts another animation while the user is scrolling past.
+        if (mobile) observer.unobserve(entry.target);
         const now = performance.now();
-        if (initiallyVisible.has(entry.target) || reducedMotion.matches || entry.target.matches(":focus-within") || animations.has(entry.target) || animations.size >= 8 || now - (lastStarted.get(entry.target) ?? -Infinity) < 750) return;
+        if (initiallyVisible.has(entry.target) || reducedMotion.matches || entry.target.matches(":focus-within") || animations.has(entry.target) || animations.size >= (mobile ? 2 : 8) || now - (lastStarted.get(entry.target) ?? -Infinity) < 750) return;
 
         // Opacity alone leaves layout and intersection geometry stationary.
         const animation = entry.target.animate(
           [
-            { opacity: 0.4 },
+            { opacity: mobile ? 0.75 : 0.4 },
             { opacity: 1 },
           ],
           {
             id: "hassn-scroll-reveal",
-            duration: 480,
-            delay: Math.min(sequence++ * 35, 90),
+            duration: mobile ? 240 : 480,
+            delay: mobile ? 0 : Math.min(sequence++ * 35, 90),
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "backwards",
           },
