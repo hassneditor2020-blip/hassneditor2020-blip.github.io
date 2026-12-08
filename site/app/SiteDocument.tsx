@@ -16,6 +16,7 @@ import "./subpages-midnight-gold.css";
 import VideoViewerProvider from "./VideoViewer";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import "./ward-chat.css";
+import "./mobile-performance.css";
 import CookieConsent from "./CookieConsent";
 import AnalyticsTracker from "./AnalyticsTracker";
 import { googleProfileUrl, filmingAreas } from "./ServiceArea";
