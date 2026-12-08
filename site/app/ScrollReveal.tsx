@@ -33,6 +33,11 @@ export default function ScrollReveal() {
       };
       const sections = document.querySelectorAll("main.site section:not(.hero):not(.project-watch-stage), main.site > .home-work-shortcuts, main.site > .project-detail");
       sections.forEach((section) => {
+        if (mobile) {
+          // Animate small text surfaces only; cards, images and players stay still.
+          section.querySelectorAll("h2").forEach((heading) => candidates.add(heading));
+          return;
+        }
         Array.from(section.children).forEach((child) => {
           const cards = child.querySelectorAll(cardSelector);
           if (child.matches("script, style, section, .hero") || child.querySelector("section")) return;
@@ -63,15 +68,14 @@ export default function ScrollReveal() {
         const now = performance.now();
         if (initiallyVisible.has(entry.target) || reducedMotion.matches || entry.target.matches(":focus-within") || animations.has(entry.target) || animations.size >= (mobile ? 2 : 8) || now - (lastStarted.get(entry.target) ?? -Infinity) < 750) return;
 
-        // Opacity alone leaves layout and intersection geometry stationary.
+        // Touch headings are already unobserved, so the tiny rise cannot retrigger.
         const animation = entry.target.animate(
-          [
-            { opacity: mobile ? 0.75 : 0.4 },
-            { opacity: 1 },
-          ],
+          mobile
+            ? [{ opacity: 0.35, translate: "0 6px" }, { opacity: 1, translate: "0 0" }]
+            : [{ opacity: 0.4 }, { opacity: 1 }],
           {
             id: "hassn-scroll-reveal",
-            duration: mobile ? 240 : 480,
+            duration: mobile ? 420 : 480,
             delay: mobile ? 0 : Math.min(sequence++ * 35, 90),
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "backwards",
@@ -81,7 +85,7 @@ export default function ScrollReveal() {
         animations.set(entry.target, animation);
         animation.onfinish = () => animations.delete(entry.target);
       });
-    }, { threshold: 0, rootMargin: "48px 0px 48px 0px" });
+    }, { threshold: mobile ? 0.15 : 0, rootMargin: mobile ? "0px 0px -24px 0px" : "48px 0px 48px 0px" });
 
     targets.forEach((target) => observer.observe(target));
 
