@@ -1,0 +1,31 @@
+/* Keep touch scrolling independent of full-screen texture and blur layers. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .site .noise,
+  .site.home-page::before,
+  .site.home-page::after {
+    display: none;
+  }
+
+  .site .site-header.unified-header,
+  .site.works-page .portfolio-filters,
+  body .cookie-consent,
+  .video-viewer::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .site .site-header.unified-header { background: #0a0c0e; }
+  .site.works-page .portfolio-filters { background: #0b0c0b; }
+
+  .site.home-page .featured-reel-poster .featured-reel-backdrop,
+  .site.home-page .hero-video-frame::after {
+    display: none;
+  }
+  .site.home-page .hero .reel {
+    animation: none;
+    transform: none;
+  }
+  .site .software-track {
+    animation: none;
+    will-change: auto;
+  }
+}
