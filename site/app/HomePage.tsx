@@ -395,6 +395,34 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
         </div>
       </section>
 
+      <aside className="creator-tools" id="creator-tools">
+        <style>{`
+          .home-page .creator-tools { max-width:1400px; margin:0 auto; padding:clamp(24px,3.5vw,50px) clamp(18px,4.2vw,64px); }
+          .creator-tools .tools-link { display:flex; align-items:center; gap:clamp(14px,2vw,30px); padding:clamp(18px,2.5vw,34px); background:linear-gradient(115deg,#1c281f,#121713); border:1px solid #6a5b39; border-radius:8px; }
+          .creator-tools .tools-link:is(:hover,:focus-visible) { border-color:var(--accent); background:#1c261d; }
+          .creator-tools .tools-link strong { display:block; font-size:clamp(21px,2.3vw,34px); line-height:1.45; }
+          .creator-tools .tools-link small { display:block; margin-top:5px; font-size:15px; color:#c7cdc4; line-height:1.7; }
+          .creator-tools .tools-link svg { flex:none; color:var(--accent); }
+          .creator-tools .tools-link b { margin-inline-start:auto; color:var(--accent); white-space:nowrap; font-size:16px; }
+          @media(max-width:720px){
+            .creator-tools .tools-link { display:grid; grid-template-columns:1fr; gap:9px; }
+            .creator-tools .tools-link svg { width:34px; height:34px; }
+            .creator-tools .tools-link b { margin:4px 0 0; }
+          }
+        `}</style>
+        <a className="tools-link" href={en ? "/editor-tools/?lang=en" : "/editor-tools/"} onClick={() => track("navigation_click", { destination: "/editor-tools/", placement: "home_before_contact" })}>
+          <svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="9" width="28" height="10" rx="2"/><rect x="17" y="27" width="28" height="10" rx="2"/>
+            <path d="M12 27H4m8 5H4m8 5H4M37 9v10l8-5zM23 4v39"/>
+          </svg>
+          <span>
+            <strong>{en ? "Editing tools for content creators" : "أدوات المونتاج لصناع المحتوى"}</strong>
+            <small>{en ? "Preview motion presets and download free tools for After Effects and Premiere." : "عاين الحركات وحمّل إضافات مجانية لأفتر إفكت وبريمير."}</small>
+          </span>
+          <b>{en ? "Explore tools →" : "استكشف الأدوات ←"}</b>
+        </a>
+      </aside>
+
       <div className="connection-zone">
       <section className="contact-section" id="contact">
         <div className="section-heading"><p className="eyebrow">DIRECT CONTACT</p><h2>{en ? "Prefer direct contact?" : "تفضّل التواصل المباشر؟"}</h2></div>
