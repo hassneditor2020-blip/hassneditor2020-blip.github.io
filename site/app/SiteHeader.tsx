@@ -29,6 +29,7 @@ export default function SiteHeader({ language, alternatePath }: { language: "ar"
   const links = [
     { href: home, label: en ? "Home" : "الرئيسية" },
     { href: `${prefix}/works`, label: en ? "Work" : "أعمالي" },
+    { href: en ? "/editor-tools/?lang=en" : "/editor-tools/", label: en ? "Tools" : "أدوات المونتاج" },
     { href: `${prefix}/services/videography`, label: en ? "Videography" : "تصوير فيديو" },
     { href: `${prefix}/services`, label: en ? "Services" : "خدماتي" },
     { href: `${prefix}/about-hassn-editor`, label: en ? "About me" : "نبذة عني" },
@@ -39,7 +40,9 @@ export default function SiteHeader({ language, alternatePath }: { language: "ar"
       <span className="brand-mark"><img src="/hassn-logo-small.webp" alt="" width="46" height="36" /></span><span>HASSN EDITOR</span>
     </Link>
     <nav ref={navigationRef} id="main-navigation" className={`site-nav ${open ? "open" : ""}`} aria-label={en ? "Main navigation" : "التنقل الرئيسي"} dir={en ? "ltr" : "rtl"}>
-      {links.map(({ href, label }) => <Link prefetch={false} key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => { setOpen(false); trackEvent("navigation_click", { destination: href, page_path: pathname }); }}>{label}</Link>)}
+      {links.map(({ href, label }) => href.startsWith("/editor-tools/") ? (
+        <a key={href} href={href} onClick={() => { setOpen(false); trackEvent("navigation_click", { destination: href, page_path: pathname }); }}>{label}</a>
+      ) : <Link prefetch={false} key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => { setOpen(false); trackEvent("navigation_click", { destination: href, page_path: pathname }); }}>{label}</Link>)}
     </nav>
     <div className="header-tools">
       <a className="language-toggle" href={alternatePath} hrefLang={en ? "ar" : "en"} aria-label={en ? "Switch to Arabic" : "التبديل إلى الإنجليزية"} onClick={() => trackEvent("language_switch", { language: en ? "ar" : "en", page_path: pathname })}>{en ? "عربي" : "EN"}</a>
