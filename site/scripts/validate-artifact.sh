@@ -4,7 +4,7 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [[ "${SITES_ENV_READY:-}" != "1" ]]; then
-  exec "${script_dir}/sites-env.sh" -- "$0" "$@"
+  exec bash "${script_dir}/sites-env.sh" -- bash "$0" "$@"
 fi
 
 worker="${SITES_PROJECT_ROOT}/dist/server/index.js"
@@ -28,9 +28,10 @@ JSON.parse(await readFile(hostingPath, "utf8"));
 
 const workerUrl = pathToFileURL(workerPath);
 workerUrl.searchParams.set("sites-validation", `${process.pid}-${Date.now()}`);
-const worker = await import(workerUrl.href);
-if (!worker.default || typeof worker.default.fetch !== "function") {
-  throw new Error("dist/server/index.js must have an ESM default export with fetch(request, env, ctx)");
+const workerModule = await import(workerUrl.href);
+const worker = workerModule.default;
+if (typeof worker !== "function" && typeof worker?.fetch !== "function") {
+  throw new Error("dist/server/index.js must have an ESM default request handler or fetch(request, env, ctx)");
 }
 NODE
 

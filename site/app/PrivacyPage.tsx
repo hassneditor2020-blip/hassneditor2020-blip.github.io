@@ -6,7 +6,7 @@ export function getPrivacyMetadata(language: "ar" | "en"): Metadata {
   const en = language === "en";
   const title = en ? "Privacy Policy" : "سياسة الخصوصية";
   const description = en ? "How Hassn Editor handles project requests, analytics choices and external services." : "كيفية التعامل مع طلبات المشاريع واختيارات التحليلات والخدمات الخارجية في موقع حسن إيديتور.";
-  return { title, description, alternates: { canonical: `${en ? "/en" : ""}/privacy`, languages: { ar: "/privacy", en: "/en/privacy", "x-default": "/privacy" } }, openGraph: { title, description, url: `https://hassneditor.com${en ? "/en" : ""}/privacy`, locale: en ? "en_AE" : "ar_AE" }, twitter: { title, description } };
+  return { title, description, robots: { index: false, follow: true }, alternates: { canonical: `${en ? "/en" : ""}/privacy`, languages: { ar: "/privacy", en: "/en/privacy", "x-default": "/privacy" } } };
 }
 
 export default function PrivacyPage({ language = "ar" }: { language?: "ar" | "en" }) {

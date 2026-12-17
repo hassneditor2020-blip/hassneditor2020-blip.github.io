@@ -17,8 +17,11 @@ export const metadata: Metadata = {
     title: "HASSN EDITOR | Videography, Reels, Editing, Motion & AI",
     description: "Videography and Reels in Ajman, Sharjah and Dubai by appointment, with remote video editing, motion graphics and AI video production.",
     url: "https://hassneditor.com/en",
+    siteName: "HASSN EDITOR",
     locale: "en_AE",
     alternateLocale: ["ar_AE"],
+    type: "website",
+    images: [{ url: "/hassn-editor-showreel-cover.jpg", width: 1280, height: 720, alt: "HASSN EDITOR videography and video editing showreel" }],
   },
 };
 

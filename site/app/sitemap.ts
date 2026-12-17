@@ -160,8 +160,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/en/contact", 0.7],
     ["/packages", 0.7],
     ["/en/packages", 0.7],
-    ["/privacy", 0.3],
-    ["/en/privacy", 0.3],
   ] as const;
 
   const standardRoutes = routes.map(([route, priority]) => {
