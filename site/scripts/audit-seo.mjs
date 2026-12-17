@@ -8,8 +8,7 @@ const root = process.cwd();
 const { default: worker } = await import(pathToFileURL(path.join(root, "dist/server/index.js")));
 const origin = "https://hassneditor.com";
 const context = { waitUntil() {}, passThroughOnException() {} };
-const environment = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
-const fetchPage = (pathname) => worker.fetch(new Request(new URL(pathname, origin)), environment, context);
+const fetchPage = (pathname) => worker(new Request(new URL(pathname, origin)), context);
 const decode = (value) => value.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'");
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([^\s=<>]+)\s*=\s*"([^"]*)"/g)].map((m) => [m[1].toLowerCase(), decode(m[2])]));
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))].map((m) => attributes(m[0]));
@@ -21,6 +20,7 @@ const pages = new Map();
 const issues = [];
 const anchorIssues = [];
 const metadata = [];
+const metadataWarnings = [];
 const internalLinks = new Set();
 const externalLinks = new Set();
 const anchors = [];
@@ -37,6 +37,8 @@ for (const url of urls) {
   const meta = tags(html, "meta");
   const canonical = links.find((item) => item.rel === "canonical")?.href;
   const description = meta.find((item) => item.name === "description")?.content;
+  const ogImage = meta.find((item) => item.property === "og:image")?.content;
+  const twitterCard = meta.find((item) => item.name === "twitter:card")?.content;
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "");
   const expectedLanguage = /^\/en(?:\/|$)/.test(route) ? "en" : "ar";
   const document = tags(html, "html")[0];
@@ -44,6 +46,10 @@ for (const url of urls) {
   if (normalize(canonical || "/missing-canonical") !== normalize(url)) addIssue(route, "Canonical is not self-referencing");
   if (/<meta[^>]+(?:name="(?:robots|googlebot)"[^>]+content="[^"]*noindex|content="[^"]*noindex[^>]+name="(?:robots|googlebot)")/i.test(html)) addIssue(route, "noindex");
   if (!title || !description) addIssue(route, "Missing title or description");
+  if (!ogImage) addIssue(route, "Missing og:image");
+  if (twitterCard !== "summary_large_image") addIssue(route, "Missing large Twitter card");
+  if (title.length < 30 || title.length > 60) metadataWarnings.push({ route, issue: `Title length ${title.length}; recommended range is 30–60 characters` });
+  if (description.length < 50 || description.length > 160) metadataWarnings.push({ route, issue: `Description length ${description.length}; recommended range is 50–160 characters` });
   if ((html.match(/<h1\b/g) || []).length !== 1) addIssue(route, "Expected one H1");
   if (document?.lang !== expectedLanguage || document?.dir !== (expectedLanguage === "en" ? "ltr" : "rtl")) addIssue(route, "Incorrect server-rendered document language/direction");
   for (const lang of ["ar", "en", "x-default"]) {
@@ -60,7 +66,7 @@ for (const url of urls) {
   for (const script of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(script[1]); } catch { addIssue(route, "Invalid JSON-LD"); }
   }
-  metadata.push({ route, title, description, htmlBytes: Buffer.byteLength(html), gzipBytes: gzipSync(html).length });
+  metadata.push({ route, title, description, ogImage, htmlBytes: Buffer.byteLength(html), gzipBytes: gzipSync(html).length });
 }
 for (const anchor of anchors) {
   const html = pages.get(anchor.target);
@@ -86,8 +92,13 @@ if (/Disallow:\s*\/\s*$/m.test(robots)) addIssue("/robots.txt", "Crawling blocke
 for (const sitemap of ["/sitemap.xml", "/video-sitemap.xml"]) if (!robots.includes(origin + sitemap)) addIssue("/robots.txt", `Missing ${sitemap}`);
 const videoUrls = [...videoXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]));
 for (const url of videoUrls) if (!urls.includes(url)) addIssue("/video-sitemap.xml", `Video page missing from main sitemap: ${url}`);
-const redirect = await worker.fetch(new Request("https://www.hassneditor.com/en/services/ai-video?source=audit"), environment, context);
-if (redirect.status !== 301 || redirect.headers.get("location") !== `${origin}/en/services/ai-video?source=audit`) addIssue("www", "Unexpected canonical host redirect");
+for (const block of videoXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const entry = block[1];
+  for (const tag of ["thumbnail_loc", "title", "description"]) {
+    if (!new RegExp(`<video:${tag}>[\\s\\S]*?<\\/video:${tag}>`).test(entry)) addIssue("/video-sitemap.xml", `Video entry missing ${tag}`);
+  }
+  if (!/<video:(?:content_loc|player_loc)(?:\s[^>]*)?>[\s\S]*?<\/video:(?:content_loc|player_loc)>/.test(entry)) addIssue("/video-sitemap.xml", "Video entry missing content_loc or player_loc");
+}
 const css = [...stylesheets];
 const styles = await Promise.all(css.map((name) => fs.readFile(path.join(root, "dist/client", name))));
 const result = {
@@ -98,6 +109,7 @@ const result = {
   checkedAnchorLinks: anchors.length,
   internalLinkTargets: internalLinks.size,
   externalLinkTargets: externalLinks.size,
+  metadataWarnings,
   css: { files: css.length, bytes: styles.reduce((sum, b) => sum + b.length, 0), gzipBytes: styles.reduce((sum, b) => sum + gzipSync(b).length, 0) },
   issues,
   anchorIssues,

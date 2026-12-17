@@ -24,6 +24,7 @@ function loadGoogleAnalytics(choice: ConsentChoice) {
   window.__hassnAnalyticsLoaded = true;
   window.dataLayer = window.dataLayer || [];
   // Google interprets Arguments objects as gtag commands; arrays use a different API.
+  // eslint-disable-next-line prefer-rest-params
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   updateGoogleConsent(choice);
   window.gtag("js", new Date());

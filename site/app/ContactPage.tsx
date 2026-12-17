@@ -9,7 +9,8 @@ export function getContactMetadata(language: "ar" | "en"): Metadata {
   const path = `${en ? "/en" : ""}/contact`;
   const title = en ? "Contact Hassn | Editing, Motion & Filming" : "تواصل مع حسن | مونتاج وموشن وتصوير فيديو";
   const description = en ? "Discuss your project with Hassn Editor. Filming in Ajman, Sharjah and Dubai by appointment; remote editing and motion graphics. Price after consultation." : "ناقش مشروعك مع حسن حسن. تصوير فيديو في عجمان والشارقة ودبي بموعد مسبق، ومونتاج وموشن غرافيك عن بُعد. السعر بعد التواصل.";
-  return { title, description, alternates: { canonical: path, languages: { ar: "/contact", en: "/en/contact", "x-default": "/contact" } }, openGraph: { title, description, url: `https://hassneditor.com${path}`, locale: en ? "en_AE" : "ar_AE" }, twitter: { title, description } };
+  const image = { url: "/hassn-editor-showreel-cover.jpg", width: 1280, height: 720, alt: en ? "Contact HASSN EDITOR about a video project" : "تواصل مع حسن إيديتور لمناقشة مشروع فيديو" };
+  return { title, description, alternates: { canonical: path, languages: { ar: "/contact", en: "/en/contact", "x-default": "/contact" } }, openGraph: { title, description, url: `https://hassneditor.com${path}`, siteName: "HASSN EDITOR", locale: en ? "en_AE" : "ar_AE", type: "website", images: [image] }, twitter: { card: "summary_large_image", title, description, images: [image.url] } };
 }
 
 export default function ContactPage({ language = "ar" }: { language?: "ar" | "en" }) {

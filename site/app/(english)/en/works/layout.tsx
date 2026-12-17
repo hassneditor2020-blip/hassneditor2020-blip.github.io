@@ -11,7 +11,10 @@ export const metadata: Metadata = {
     title: "HASSN EDITOR Portfolio | Editing, Motion & AI Video",
     description: "Selected video editing, advertising, motion graphics and AI video projects.",
     url: "https://hassneditor.com/en/works",
+    siteName: "HASSN EDITOR",
     locale: "en_AE",
+    type: "website",
+    images: [{ url: "/hassn-editor-showreel-cover.jpg", width: 1280, height: 720, alt: "HASSN EDITOR selected video editing and production projects" }],
   },
 };
 
