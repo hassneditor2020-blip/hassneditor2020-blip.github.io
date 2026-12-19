@@ -3,6 +3,7 @@ import SiteHeader from "./SiteHeader";
 import ServiceArea from "./ServiceArea";
 import ProjectBrief from "./ProjectBrief";
 import PrivacySettingsButton from "./PrivacySettingsButton";
+import DigitalBusinessCard from "./DigitalBusinessCard";
 
 export function getContactMetadata(language: "ar" | "en"): Metadata {
   const en = language === "en";
@@ -31,6 +32,7 @@ export default function ContactPage({ language = "ar" }: { language?: "ar" | "en
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     <a className="skip-link" href="#contact-content">{en ? "Skip to contact" : "انتقل إلى التواصل"}</a>
     <SiteHeader language={language} alternatePath={`${en ? "" : "/en"}/contact`} />
+    <DigitalBusinessCard language={language} />
     <section id="contact-content" className="contact-page-intro">
       <p className="eyebrow">HASSN EDITOR / CONTACT</p>
       <h1>{en ? "Let’s make your next video" : "لنصنع فيديوك القادم"}</h1>
