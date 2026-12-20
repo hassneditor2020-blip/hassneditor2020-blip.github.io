@@ -1,0 +1,2 @@
+# vCard 3.0 uses CRLF on every platform, including GitHub Pages builds.
+/site/public/Hassn-Editor.vcf text eol=crlf
