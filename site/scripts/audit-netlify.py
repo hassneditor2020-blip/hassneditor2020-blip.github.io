@@ -12,7 +12,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs): self.tags.append((tag, dict(attrs)))
     def get(self, tag): return [a for t,a in self.tags if t==tag]
 
-def audit(path, expected):
+def audit(path, expected, expected_videos=44):
     errors=[]; warnings=[]; origin='https://hassneditor.com'; titles={}
     with ZipFile(path) as z:
         names=set(z.namelist()); bad=z.testzip()
@@ -30,7 +30,8 @@ def audit(path, expected):
         if len(urls)!=len(set(urls)): errors.append('Duplicate sitemap URLs')
         if len(videos)!=len(set(videos)): errors.append('Duplicate video URLs')
         if expected is not None and len(urls)!=expected: errors.append(f'Expected {expected} pages, got {len(urls)}')
-        if len(videos)!=44: errors.append(f'Expected 44 video pages, got {len(videos)}')
+        if not videos: errors.append('Empty video sitemap')
+        if expected_videos is not None and len(videos)!=expected_videos: errors.append(f'Expected {expected_videos} video pages, got {len(videos)}')
         for u in videos:
             if u.rstrip('/') not in {v.rstrip('/') for v in urls}: errors.append('Video missing from sitemap: '+u)
         headers=read('_headers'); redirects=read('_redirects')
@@ -61,5 +62,5 @@ def audit(path, expected):
         return {'pages':len(urls),'videos':len(videos),'files':len(names),'errors':sorted(set(errors)),'warnings':warnings}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('zip',type=Path); p.add_argument('--pages',type=int); a=p.parse_args()
-    result=audit(a.zip,a.pages); print(json.dumps(result,ensure_ascii=False,indent=2)); sys.exit(bool(result['errors']))
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('zip',type=Path); p.add_argument('--pages',type=int); p.add_argument('--videos',type=int,default=44); a=p.parse_args()
+    result=audit(a.zip,a.pages,a.videos); print(json.dumps(result,ensure_ascii=False,indent=2)); sys.exit(bool(result['errors']))
