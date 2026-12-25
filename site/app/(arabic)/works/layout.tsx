@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "أعمال المونتاج والموشن جرافيك",
-  description: "نماذج مختارة من أعمال HASSN EDITOR في المونتاج، إعلانات المنتجات، الدينتال موشن جرافيك، العقارات وفيديوهات الذكاء الاصطناعي.",
+  title: "معرض أعمال التصوير والمونتاج والموشن جرافيك",
+  description: "شاهد فيديوهات مطاعم عجمان وإعلانات عقارية في الشارقة وأفلامًا صناعية. تعرّف على تفاصيل التصوير والمونتاج والموشن جرافيك في كل مشروع.",
   alternates: {
     canonical: "/works",
     languages: { ar: "/works", en: "/en/works", "x-default": "/works" },
   },
   openGraph: {
-    title: "أعمال HASSN EDITOR | مونتاج وموشن وفيديو AI",
-    description: "استكشف أعمال المونتاج والإعلانات والموشن جرافيك وفيديوهات الذكاء الاصطناعي.",
+    title: "معرض أعمال التصوير والمونتاج والموشن جرافيك",
+    description: "شاهد فيديوهات مطاعم عجمان وإعلانات عقارية في الشارقة وأفلامًا صناعية. تعرّف على تفاصيل التصوير والمونتاج والموشن جرافيك في كل مشروع.",
     url: "https://hassneditor.com/works",
     images: ["/hassn-editor-showreel-cover.jpg"],
   },
