@@ -74,6 +74,10 @@ for (const route of ["", "/en", "/services", "/en/services", "/services/web-app-
   routeModifiedDates[route] = new Date("2026-11-18T00:00:00Z");
 }
 
+for (const path of ["", "/works", "/contact", "/videographer-dubai", "/videographer-ajman", "/videographer-sharjah", "/video-editing-uae", "/industrial-video-production-uae", "/real-estate-video-editing-uae"]) {
+  for (const prefix of ["", "/en"]) routeModifiedDates[`${prefix}${path}`] = new Date("2026-12-25T00:00:00Z");
+}
+
 function bilingualAlternates(arabicPath: string, englishPath: string) {
   return {
     languages: {
