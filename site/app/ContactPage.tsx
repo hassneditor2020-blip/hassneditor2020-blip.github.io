@@ -8,8 +8,8 @@ import DigitalBusinessCard from "./DigitalBusinessCard";
 export function getContactMetadata(language: "ar" | "en"): Metadata {
   const en = language === "en";
   const path = `${en ? "/en" : ""}/contact`;
-  const title = en ? "Contact Hassn | Editing, Motion & Filming" : "تواصل مع حسن | مونتاج وموشن وتصوير فيديو";
-  const description = en ? "Discuss your project with Hassn Editor. Filming in Ajman, Sharjah and Dubai by appointment; remote editing and motion graphics. Price after consultation." : "ناقش مشروعك مع حسن حسن. تصوير فيديو في عجمان والشارقة ودبي بموعد مسبق، ومونتاج وموشن غرافيك عن بُعد. السعر بعد التواصل.";
+  const title = en ? "Contact Hassn Editor | Get a Video Production Quote" : "تواصل مع حسن إيديتور لطلب عرض سعر للفيديو";
+  const description = en ? "Save my contact card or send your project brief on WhatsApp. Book filming in Ajman, Sharjah or Dubai and get a quote for video editing and motion graphics." : "احفظ بطاقة حسن إيديتور أو أرسل تفاصيل مشروعك عبر واتساب. احجز تصويرًا في عجمان أو الشارقة أو دبي واطلب عرض سعر للمونتاج والموشن جرافيك.";
   const image = { url: "/hassn-editor-showreel-cover.jpg", width: 1280, height: 720, alt: en ? "Contact HASSN EDITOR about a video project" : "تواصل مع حسن إيديتور لمناقشة مشروع فيديو" };
   return { title, description, alternates: { canonical: path, languages: { ar: "/contact", en: "/en/contact", "x-default": "/contact" } }, openGraph: { title, description, url: `https://hassneditor.com${path}`, siteName: "HASSN EDITOR", locale: en ? "en_AE" : "ar_AE", type: "website", images: [image] }, twitter: { card: "summary_large_image", title, description, images: [image.url] } };
 }

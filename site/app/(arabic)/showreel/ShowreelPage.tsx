@@ -11,7 +11,8 @@ export const showreelData = {
   titleEn: "HASSN EDITOR Introduction Showreel",
   descriptionAr: "فيديو تعريفي مختصر يعرض خدمات حسن إيديتور في المونتاج وإنتاج المحتوى والموشن جرافيك وفيديوهات الذكاء الاصطناعي داخل الإمارات.",
   descriptionEn: "A concise introduction to HASSN EDITOR video editing, full content production, motion graphics and AI video services in the UAE.",
-  uploadDate: "2026-08-03",
+  // The original publication record has day precision. Use the start of that day in the UAE.
+  uploadDate: "2026-08-03T00:00:00+04:00",
   duration: "PT20S",
 };
 
@@ -81,7 +82,7 @@ export default function ShowreelPage({ language = "ar" }: { language?: Language 
           <div><p className="eyebrow">SHOWREEL / 2026</p><h1>{title}</h1></div>
         </div>
         <div className="showreel-player">
-          <video controls playsInline preload="metadata" poster="/hassn-editor-showreel-cover.webp" aria-label={title}>
+          <video controls playsInline preload="metadata" width="1280" height="720" poster="/hassn-editor-showreel-cover.jpg" aria-label={title}>
             <source src="/hassn-editor-showreel.mp4" type="video/mp4" />
           </video>
         </div>

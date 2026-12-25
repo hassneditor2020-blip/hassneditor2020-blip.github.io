@@ -83,7 +83,7 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
   const whatsappUrl = `https://wa.me/971505918238?text=${encodeURIComponent(whatsappText)}`;
   const breadcrumbId = `${canonicalUrl}#breadcrumb`;
   const videoId = `${canonicalUrl}#video`;
-  const caseStudyId = `${canonicalUrl}#case-study`;
+  const caseStudyId = `${canonicalUrl}#project-details`;
   const projectDescription = en ? (project.metaDescriptionEn || summary) : (project.metaDescriptionAr || summary);
   const projectKeywords = en
     ? (project.keywordsEn || [project.categoryEn, project.industryEn, project.projectTypeEn, project.roleEn].filter((value): value is string => Boolean(value)))
@@ -99,7 +99,7 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
     isPartOf: { "@id": "https://hassneditor.com/#website" },
     dateModified: watchPageModified,
     author: { "@id": "https://hassneditor.com/#hassn-editor" },
-    mainEntity: { "@id": project.uploadDate ? videoId : caseStudyId },
+    mainEntity: { "@id": videoId },
     potentialAction: { "@type": "WatchAction", target: canonicalUrl },
   };
   pageSchema.primaryImageOfPage = { "@type": "ImageObject", url: absoluteThumbnailUrl };
@@ -121,26 +121,23 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
       name: title,
       description: projectDescription,
       abstract: summary,
-      url: canonicalUrl,
+      url: caseStudyId,
       inLanguage: en ? "en" : "ar",
       image: absoluteThumbnailUrl,
       creator: { "@id": "https://hassneditor.com/#hassn-editor" },
       about: { "@type": "Thing", name: en ? (project.industryEn || project.categoryEn) : (project.industryAr || project.categoryAr) },
       keywords: projectKeywords,
       isPartOf: { "@id": `${canonicalUrl}#webpage` },
-      ...(project.uploadDate ? { associatedMedia: { "@id": videoId } } : {}),
+      associatedMedia: { "@id": videoId },
     },
-  ];
-
-  if (project.uploadDate) {
-    structuredGraph.push({
+    {
       "@type": "VideoObject",
       "@id": videoId,
       name: title,
       description: projectDescription,
       thumbnailUrl: [absoluteThumbnailUrl],
       uploadDate: project.uploadDate,
-      ...(project.durationSeconds ? { duration: `PT${project.durationSeconds}S` } : {}),
+      duration: `PT${project.durationSeconds}S`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${project.videoId}`,
       url: canonicalUrl,
       mainEntityOfPage: { "@id": `${canonicalUrl}#webpage` },
@@ -155,8 +152,8 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
         ...(project.collectionSlug !== "kokab-fodool" ? { logo: { "@type": "ImageObject", url: "https://hassneditor.com/hassn-logo.png" } } : {}),
       },
       creator: { "@id": "https://hassneditor.com/#hassn-editor" },
-    });
-  }
+    },
+  ];
 
   const structuredData = { "@context": "https://schema.org", "@graph": structuredGraph };
 
@@ -168,15 +165,12 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
 
       <a className="skip-link" href="#watch-video">{en ? "Skip to video" : "انتقل إلى الفيديو"}</a>
       <article className="project-detail">
-        <nav className="project-breadcrumb" aria-label={en ? "Breadcrumb" : "مسار الصفحة"}><Link prefetch={false} href={base || "/"}>{en ? "Home" : "الرئيسية"}</Link><span>/</span><Link prefetch={false} href={`${base}/works`}>{en ? "Works" : "الأعمال"}</Link><span>/</span><span>{title}</span></nav>
-        <header className="project-heading">
-          <p className="eyebrow">{en ? "WATCH VIDEO / HASSN EDITOR" : "شاهد الفيديو / HASSN EDITOR"}</p>
-          <h1>{title}</h1>
-        </header>
-        <section id="watch-video" className="project-watch-stage" aria-label={en ? "Watch the full video" : "شاهد الفيديو كاملًا"}>
+        <nav className="project-breadcrumb" aria-label={en ? "Breadcrumb" : "مسار الصفحة"}><Link prefetch={false} href={base || "/"}>{en ? "Home" : "الرئيسية"}</Link><span>/</span><Link prefetch={false} href={`${base}/works`}>{en ? "Works" : "الأعمال"}</Link><span>/</span><span>{en ? "Watch video" : "مشاهدة الفيديو"}</span></nav>
+        <section id="watch-video" className="project-watch-stage" aria-labelledby="video-title">
           <div className={`project-video${project.videoFormat === "landscape" ? " project-video-landscape" : ""}`}><ProjectVideo videoId={project.videoId} title={title} language={language} format={project.videoFormat} priority /></div>
         </section>
         <div className="project-watch-caption">
+          <header className="project-heading"><h1 id="video-title">{title}</h1></header>
           <div className="project-copy">
             {project.collectionSlug === "kokab-fodool" && <p className="kokab-project-context"><Link prefetch={false} href={`${base}/kokab-fodool`}>{en ? "Part of Kokab Fodool · Explore all four series" : "ضمن كوكب فضول · استكشف السلاسل الأربع"} <ArrowIcon /></Link></p>}
             <section className="project-video-summary" aria-labelledby="project-video-summary-title">
@@ -217,7 +211,7 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
         </details>
         <section className="project-related-showcase" aria-labelledby="related-projects-title">
           <header><small>RELATED WORK</small><h2 id="related-projects-title">{en ? "Explore related projects" : "استكشف مشاريع مرتبطة"}</h2></header>
-          <div>{relatedProjectCards.map((candidate) => <Link prefetch={false} key={candidate.slug} href={projectPath(candidate, language)}><span className="related-project-image"><img src={videoCoverSource(candidate.videoId, candidate.thumbnailUrl)} srcSet={videoThumbnailSrcSet(candidate.videoId, candidate.thumbnailUrl)} sizes="(max-width: 600px) 112px, (max-width: 900px) 180px, 220px" alt={en ? (candidate.thumbnailAltEn || candidate.titleEn) : (candidate.thumbnailAltAr || candidate.titleAr)} width="480" height="360" loading="lazy" decoding="async" /></span><span className="related-project-copy"><small>{en ? candidate.categoryEn : candidate.categoryAr}</small><strong>{en ? candidate.titleEn : candidate.titleAr}</strong><b>{en ? "View case study" : "مشاهدة دراسة الحالة"} <i><ArrowIcon /></i></b></span></Link>)}</div>
+          <div>{relatedProjectCards.map((candidate) => <Link prefetch={false} key={candidate.slug} href={projectPath(candidate, language)}><span className="related-project-image"><img src={videoCoverSource(candidate.videoId, candidate.thumbnailUrl)} srcSet={videoThumbnailSrcSet(candidate.videoId, candidate.thumbnailUrl)} sizes="(max-width: 600px) 112px, (max-width: 900px) 180px, 220px" alt={en ? (candidate.thumbnailAltEn || candidate.titleEn) : (candidate.thumbnailAltAr || candidate.titleAr)} width="480" height="360" loading="lazy" decoding="async" /></span><span className="related-project-copy"><small>{en ? candidate.categoryEn : candidate.categoryAr}</small><strong>{en ? candidate.titleEn : candidate.titleAr}</strong><b>{en ? "Watch project" : "شاهد الفيديو"} <i><ArrowIcon /></i></b></span></Link>)}</div>
         </section>
         <nav className="project-related-links" aria-label={en ? "Related service and projects" : "الخدمة والمشاريع المرتبطة"}>
           <Link prefetch={false} href={isIndustrialProject ? `${base}/industrial-video-production-uae#hse-video-production` : `${base}/${industryHub.route}#${industryHub.id}`}>{en ? industryHub.en : industryHub.ar} <span><ArrowIcon /></span></Link>
@@ -227,7 +221,7 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
           })}
           <Link prefetch={false} href={`${base}/guides/${relatedGuide.slug}`}>{en ? relatedGuide.en : relatedGuide.ar} <span><ArrowIcon /></span></Link>
         </nav>
-        <div className="project-next"><div><small>{en ? "START A PROJECT" : "ابدأ مشروعًا"}</small><strong>{en ? (project.ctaEn || "Let’s shape your next video.") : (project.ctaAr || "لنصنع فيديوك القادم.")}</strong>{project.client && <div className="project-contact-links"><a href="tel:+971505918238">{en ? "Call & WhatsApp: +971 50 591 8238" : "اتصال وواتساب: ‎+971 50 591 8238"}</a><a href="https://www.hassneditor.com">www.hassneditor.com</a></div>}</div><a href={whatsappUrl} target="_blank" rel="noreferrer">{en ? "Let’s work together" : "لنعمل معًا"} <span><ArrowIcon /></span></a></div>
+        <div className="project-next"><div><small>{en ? "START A PROJECT" : "ابدأ مشروعًا"}</small><strong>{en ? (project.ctaEn || "Let’s shape your next video.") : (project.ctaAr || "لنصنع فيديوك القادم.")}</strong>{project.client && <div className="project-contact-links"><a href="tel:+971505918238">{en ? "Call & WhatsApp: +971 50 591 8238" : "اتصال وواتساب: ‎+971 50 591 8238"}</a><Link prefetch={false} href={base || "/"}>hassneditor.com</Link></div>}</div><a href={whatsappUrl} target="_blank" rel="noreferrer">{en ? "Let’s work together" : "لنعمل معًا"} <span><ArrowIcon /></span></a></div>
       </article>
 
       <footer><span>© 2026 HASSN EDITOR</span><a href={en ? "/en/privacy" : "/privacy"}>{en ? "Privacy policy" : "سياسة الخصوصية"}</a><PrivacySettingsButton label={en ? "Privacy settings" : "إعدادات الخصوصية"} /><span>VIDEO EDITOR · UNITED ARAB EMIRATES</span></footer>

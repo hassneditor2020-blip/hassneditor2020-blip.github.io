@@ -10,7 +10,7 @@ import { googleReviewUrl } from "./ServiceArea";
 import ProjectBrief from "./ProjectBrief";
 import { useVideoViewer } from "./VideoViewer";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import PrivacySettingsButton from "./PrivacySettingsButton";
 import { trackEvent } from "./analyticsEvents";
 import "./home-cinematic.css";
@@ -47,9 +47,7 @@ function ServiceIcon({ name }: { name: string }) {
 export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | "en" }) {
   const { openVideo } = useVideoViewer();
   const [lang] = useState<"ar" | "en">(initialLanguage);
-  const [heroVideoStarted, setHeroVideoStarted] = useState(false);
   const [serviceLinksOpen, setServiceLinksOpen] = useState(false);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const en = lang === "en";
 
   const whatsappMessage = en
@@ -117,36 +115,10 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   };
-  const heroVideoStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: en ? "HASSN EDITOR introduction showreel" : "الفيديو التعريفي لحسن إيديتور",
-    description: en
-      ? "A 20-second introduction to HASSN EDITOR video editing, content production, motion graphics and AI video services in the UAE."
-      : "فيديو تعريفي مدته 20 ثانية يعرض خدمات حسن إيديتور في المونتاج وإنتاج المحتوى والموشن جرافيك وفيديوهات الذكاء الاصطناعي في الإمارات.",
-    thumbnailUrl: ["https://hassneditor.com/hassn-editor-showreel-cover.jpg"],
-    uploadDate: "2026-08-03",
-    duration: "PT20S",
-    contentUrl: "https://hassneditor.com/hassn-editor-showreel.mp4",
-    url: en ? "https://hassneditor.com/en/showreel" : "https://hassneditor.com/showreel",
-    inLanguage: en ? "en-AE" : "ar-AE",
-    isFamilyFriendly: true,
-    publisher: {
-      "@type": "Organization",
-      name: "HASSN EDITOR",
-      logo: { "@type": "ImageObject", url: "https://hassneditor.com/hassn-logo.png" },
-    },
-    potentialAction: {
-      "@type": "WatchAction",
-      target: en ? "https://hassneditor.com/en/showreel" : "https://hassneditor.com/showreel",
-    },
-  };
-
   return (
     <main id="main-content" data-contact-page="home" className={`site home-page ${en ? "en" : "ar"}`} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"}>
       <link rel="preload" as="image" type="image/avif" href="/hassn-editor-showreel-cover-768.avif" imageSrcSet="/hassn-editor-showreel-cover-480.avif 480w, /hassn-editor-showreel-cover-768.avif 768w, /hassn-editor-showreel-cover-1280.avif 1280w" imageSizes="(max-width: 700px) calc(100vw - 52px), (max-width: 1100px) 46vw, 560px" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoStructuredData) }} />
       <a className="skip-link" href="#top">{en ? "Skip to content" : "انتقل إلى المحتوى"}</a>
       <div className="noise" aria-hidden="true" />
       <SiteHeader language={initialLanguage} alternatePath={en ? "/" : "/en"} />
@@ -174,23 +146,24 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
 
         <div className="reel" aria-label={en ? "Hassn Editor showreel" : "الفيديو التعريفي لحسن إيديتور"}>
           <div className="reel-top"><span>REC</span><span>SHOWREEL / 2026</span></div>
-          <div className={`logo-frame hero-video-frame ${heroVideoStarted ? "is-playing" : ""}`}>
-            {!heroVideoStarted && <picture><source type="image/avif" srcSet="/hassn-editor-showreel-cover-480.avif 480w, /hassn-editor-showreel-cover-768.avif 768w, /hassn-editor-showreel-cover-1280.avif 1280w" sizes="(max-width: 700px) calc(100vw - 52px), (max-width: 1100px) 46vw, 560px" /><img className="hero-video-preview" src="/hassn-editor-showreel-cover-768.webp" srcSet="/hassn-editor-showreel-cover-480.webp 480w, /hassn-editor-showreel-cover-768.webp 768w, /hassn-editor-showreel-cover.webp 1280w" sizes="(max-width: 700px) calc(100vw - 52px), (max-width: 1100px) 46vw, 560px" width="1280" height="720" alt="" fetchPriority="high" decoding="async" /></picture>}
-            <video ref={heroVideoRef} controls={heroVideoStarted} playsInline preload="none" aria-label={en ? "Hassn Editor portfolio video" : "الفيديو التعريفي لحسن إيديتور"} onPlay={() => { setHeroVideoStarted(true); track("showreel_play"); }}>
-              <source src="/hassn-editor-showreel.mp4" type="video/mp4" />
-            </video>
-            {!heroVideoStarted && <button className="hero-video-play" type="button" onClick={openVideoFullscreen} aria-label={en ? "Play portfolio video" : "تشغيل الفيديو التعريفي"}>
+          <div className="logo-frame hero-video-frame">
+            <picture><source type="image/avif" srcSet="/hassn-editor-showreel-cover-480.avif 480w, /hassn-editor-showreel-cover-768.avif 768w, /hassn-editor-showreel-cover-1280.avif 1280w" sizes="(max-width: 700px) calc(100vw - 52px), (max-width: 1100px) 46vw, 560px" /><img className="hero-video-preview" src="/hassn-editor-showreel-cover-768.webp" srcSet="/hassn-editor-showreel-cover-480.webp 480w, /hassn-editor-showreel-cover-768.webp 768w, /hassn-editor-showreel-cover.webp 1280w" sizes="(max-width: 700px) calc(100vw - 52px), (max-width: 1100px) 46vw, 560px" width="1280" height="720" alt="" fetchPriority="high" decoding="async" /></picture>
+            <a className="hero-video-play" href={en ? "/en/showreel" : "/showreel"} onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              openVideoFullscreen();
+            }} aria-label={en ? "Play the 20-second showreel" : "شاهد الفيديو التعريفي في 20 ثانية"}>
               <span className="hero-video-brand" aria-hidden="true"><img src="/hassn-logo-medium.webp" alt="" width="240" height="144" /></span>
               <span className="play-symbol" aria-hidden="true"><PlayIcon /></span>
               <strong>{en ? "Watch the introduction video" : "شاهد الفيديو التعريفي"}</strong>
               <small className="hero-video-duration">SHOWREEL · 00:20</small>
-            </button>}
+            </a>
           </div>
           <div className="hero-video-links">
             <button className="video-fullscreen-button" type="button" onClick={openVideoFullscreen} aria-label={en ? "Open video viewer" : "افتح عارض الفيديو"}>
               <span aria-hidden="true"><FullscreenIcon /></span>{en ? "Video viewer" : "عارض الفيديو"}
             </button>
-            <Link prefetch={false} className="showreel-detail-link" href={en ? "/en/showreel" : "/showreel"} aria-label={en ? "Open the introduction video page" : "فتح صفحة الفيديو التعريفي"} onClick={() => track("showreel_page_open")}>{en ? "Video details" : "تفاصيل الفيديو"}<ArrowIcon /></Link>
+            <Link prefetch={false} className="showreel-detail-link" href={en ? "/en/showreel" : "/showreel"} aria-label={en ? "Open the introduction video page" : "فتح صفحة الفيديو التعريفي"} onClick={() => track("showreel_page_open")}>{en ? "Watch the showreel" : "صفحة الفيديو التعريفي"}<ArrowIcon /></Link>
           </div>
         </div>
       </section>

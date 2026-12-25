@@ -7,8 +7,8 @@ export type PortfolioProject = {
   videoFormat?: "portrait" | "landscape";
   collectionSlug?: string;
   uploaderUrl?: string;
-  uploadDate?: string;
-  durationSeconds?: number;
+  uploadDate: string;
+  durationSeconds: number;
   lastModified?: string;
   thumbnailUrl?: string;
   thumbnailFit?: "cover" | "contain";
@@ -101,6 +101,8 @@ export const portfolioProjects: PortfolioProject[] = [
     slug: "diamond-restaurant-ajman-cinematic-reel",
     routeBase: "works",
     videoId: "HrvE1BFNqFQ",
+    uploadDate: "2026-12-01T04:01:08-08:00",
+    durationSeconds: 37,
     videoFormat: "portrait",
     lastModified: "2026-12-01",
     thumbnailUrl: "https://i.ytimg.com/vi/HrvE1BFNqFQ/hqdefault.jpg",
@@ -156,15 +158,15 @@ export const portfolioProjects: PortfolioProject[] = [
     categoryAr: "فيديوهات المطاعم والفعاليات",
     categoryEn: "Restaurant & Event Videos",
     titleAr: "مطعم FM عجمان | فيديو مطعم وفعالية موسيقية حية",
-    titleEn: "FM Restaurant Ajman | Restaurant & Live Event Video",
-    summaryAr: "مشروع تصوير ومونتاج يقدّم هوية مطعم FM في عجمان وتجربة الزائر من الواجهة والتفاصيل البصرية حتى أجواء الحفل والموسيقى الحية.",
-    summaryEn: "A restaurant videography and editing project presenting FM Restaurant in Ajman from its exterior and visual details through to the live music and event atmosphere.",
+    titleEn: "Live Music at FM Restaurant in Ajman",
+    summaryAr: "في 42 ثانية تنتقل الكاميرا من واجهة مطعم FM في عجمان إلى المدخل وتفاصيل الديكور، ثم يتغيّر إيقاع المونتاج مع بداية مشاهد الموسيقى الحيّة داخل المطعم.",
+    summaryEn: "This 42-second reel opens outside FM Restaurant & Cafe in Ajman. The camera follows the entrance and the details of the decor before the edit shifts to the live performance inside.",
     extendedDescriptionAr: "مشروع تصوير ومونتاج نفذته لصالح FM Restaurant & Cafe في عجمان. يبدأ الفيديو بمشاهد من خارج المطعم تُظهر الواجهة والمداخل والديكورات والزينة والتفاصيل البصرية للمكان، ثم ينتقل في النصف الثاني إلى أجواء الحفل والموسيقى الحية داخل المطعم.\n\nتم تنفيذ التصوير والمونتاج والمعالجة اللونية وتصميم الصوت والسرد البصري بهدف تقديم تجربة متكاملة تُظهر هوية المطعم وأجواءه وتجربة الزائر من لحظة الوصول حتى أجواء السهرة والحفل. تصوير ومونتاج: Hassn Editor.",
     extendedDescriptionEn: "A videography and editing project created for FM Restaurant & Cafe in Ajman. The video opens with exterior shots presenting the facade, entrances, decorations and visual details of the venue, then moves into the live music and event atmosphere inside the restaurant.\n\nThe work combined videography, video editing, color correction and grading, sound design and visual storytelling to present a complete visitor journey from arrival through the evening performance. Shot and edited by Hassn Editor.",
     metaTitleAr: "تصوير فيديو مطعم FM عجمان والفعاليات | حسن إيديتور",
-    metaTitleEn: "FM Restaurant Ajman | Restaurant & Event Video",
+    metaTitleEn: "FM Restaurant Ajman | Live Music Event Reel",
     metaDescriptionAr: "مشروع تصوير ومونتاج لمطعم FM في عجمان يجمع تصوير المطعم والفعالية والموسيقى الحية مع المعالجة اللونية وتصميم الصوت والسرد البصري.",
-    metaDescriptionEn: "Restaurant and event videography project for FM Restaurant Ajman, combining filming, editing, color grading, sound design and live music storytelling.",
+    metaDescriptionEn: "Watch a 42-second vertical reel of a live music night at FM Restaurant in Ajman, filmed and edited by Hassn Editor. See the shot sequence and sound design.",
     objectiveAr: "عرض هوية المطعم وتجربة الزائر في فيديو عمودي قصير يبدأ من لحظة الوصول وينتقل بسلاسة إلى أجواء الموسيقى الحية والفعالية.",
     objectiveEn: "Present the restaurant identity and visitor experience in a concise vertical video that moves naturally from arrival to the live music and event atmosphere.",
     approachAr: "تم بناء التسلسل من الخارج إلى الداخل، مع اختيار لقطات تُظهر المكان أولًا ثم تنقل المشاهد إلى أجواء الحفل، ودعمها بمعالجة لونية وصوتية تحافظ على الإيقاع والوضوح.",

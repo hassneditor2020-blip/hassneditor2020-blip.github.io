@@ -43,6 +43,14 @@
 .works-page .work-actions .work-service-link{font-size:11px;color:#d9b86c;flex-basis:100%;min-height:34px}
 .portfolio-load-more{display:flex;align-items:center;justify-content:center;gap:26px;width:min(100%,350px);margin:28px auto 6px;cursor:pointer;background:#151a10;color:var(--accent);border:1px solid #7f693d;padding:12px 20px}
 .portfolio-load-more span{font:500 12px 'Space Grotesk',sans-serif}
+.portfolio-stories{width:calc(100% - 32px);max-width:1212px;margin:32px auto}
+.portfolio-stories h2{font-size:clamp(20px,2vw,26px);margin:0 0 14px;letter-spacing:normal}
+.portfolio-stories>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px}
+.portfolio-stories a{border-block-start:1px solid #494532;padding-block:14px;display:grid;align-content:start;gap:8px}
+.portfolio-stories a:hover,.portfolio-stories a:focus-visible{border-color:var(--accent)}
+.portfolio-stories strong{font-size:17px;color:var(--accent);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.portfolio-stories svg{width:18px;height:18px;flex:none}
+.portfolio-stories span{font-size:15px;color:#c6c5bd;line-height:1.75}
 .portfolio-archive{max-width:1212px;margin:16px auto 34px;border:1px solid #31372a;border-radius:8px;scroll-margin-top:160px;background:#0d100b}
 .portfolio-archive>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:56px;padding:16px 20px;font-size:14px;color:#d9b86c;list-style:none}
 .portfolio-archive>summary::-webkit-details-marker{display:none}

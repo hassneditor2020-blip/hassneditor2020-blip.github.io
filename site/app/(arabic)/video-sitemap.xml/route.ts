@@ -17,10 +17,10 @@ type VideoEntry = {
   thumbnailUrl: string;
   title: string;
   description: string;
-  publicationDate?: string;
+  publicationDate: string;
   playerUrl?: string;
   contentUrl?: string;
-  duration?: number;
+  duration: number;
   uploaderUrl: string;
   uploaderName?: string;
 };
@@ -29,10 +29,6 @@ function renderVideoEntry(entry: VideoEntry) {
   const location = entry.contentUrl
     ? `<video:content_loc>${escapeXml(entry.contentUrl)}</video:content_loc>`
     : `<video:player_loc allow_embed="yes">${escapeXml(entry.playerUrl || "")}</video:player_loc>`;
-  const duration = entry.duration ? `<video:duration>${entry.duration}</video:duration>` : "";
-  // Publication date is optional in a video sitemap. Do not invent dates.
-  const publicationDate = entry.publicationDate ? `<video:publication_date>${escapeXml(entry.publicationDate)}</video:publication_date>` : "";
-
   return `<url>
     <loc>${escapeXml(entry.pageUrl)}</loc>
     <video:video>
@@ -40,8 +36,8 @@ function renderVideoEntry(entry: VideoEntry) {
       <video:title>${escapeXml(entry.title)}</video:title>
       <video:description>${escapeXml(entry.description)}</video:description>
       ${location}
-      ${publicationDate}
-      ${duration}
+      <video:publication_date>${escapeXml(entry.publicationDate)}</video:publication_date>
+      <video:duration>${entry.duration}</video:duration>
       <video:family_friendly>yes</video:family_friendly>
       <video:uploader info="${escapeXml(entry.uploaderUrl)}">${escapeXml(entry.uploaderName || "HASSN EDITOR")}</video:uploader>
     </video:video>

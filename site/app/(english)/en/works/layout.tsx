@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Video Editing, Motion Graphics & AI Portfolio",
-  description: "Explore selected HASSN EDITOR projects in video editing, product advertising, dental motion graphics, real estate and AI video.",
+  title: "UAE Video Portfolio | Filming, Editing & Motion | Hassn Editor",
+  description: "Watch live music in Ajman, property campaigns in Sharjah and industrial films. See how I used filming, editing and motion graphics in each project.",
   alternates: {
     canonical: "/en/works",
     languages: { ar: "/works", en: "/en/works", "x-default": "/works" },
   },
   openGraph: {
-    title: "HASSN EDITOR Portfolio | Editing, Motion & AI Video",
-    description: "Selected video editing, advertising, motion graphics and AI video projects.",
+    title: "UAE Video Portfolio | Filming, Editing & Motion | Hassn Editor",
+    description: "Watch live music in Ajman, property campaigns in Sharjah and industrial films. See how I used filming, editing and motion graphics in each project.",
     url: "https://hassneditor.com/en/works",
     siteName: "HASSN EDITOR",
     locale: "en_AE",

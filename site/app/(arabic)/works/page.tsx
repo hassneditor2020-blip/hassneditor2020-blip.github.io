@@ -216,7 +216,7 @@ function VideoCard({ video, index, en, category, categoryLabel, serviceSlug, ser
     </div>
     <div className="work-info"><div><small>{categoryLabel}</small><h3>{title}</h3><p>{description}</p><div className="work-actions">
       <button className="work-play-link" type="button" onClick={() => { openVideo({ videoId: video.id, title, language: en ? "en" : "ar", format: project?.videoFormat || "portrait", projectHref }); track("portfolio_video_play", { video_id: video.id, category }); }}><PlayIcon />{en ? "Watch video" : "شاهد الفيديو"}</button>
-      {projectHref && <Link prefetch={false} href={projectHref}>{en ? "Project details" : "تفاصيل المشروع"}<ArrowIcon /></Link>}
+      {projectHref && <Link prefetch={false} href={projectHref} aria-label={`${en ? "Project details" : "تفاصيل المشروع"} — ${title}`}>{en ? "Project details" : "تفاصيل المشروع"}<ArrowIcon /></Link>}
       <a href={project?.videoFormat === "landscape" ? `https://www.youtube.com/watch?v=${video.id}` : `https://www.youtube.com/shorts/${video.id}`} target="_blank" rel="noreferrer" onClick={() => track("portfolio_youtube_open", { video_id: video.id, category })}>YouTube<ArrowIcon /></a>
       <Link prefetch={false} className="work-service-link" href={`${en ? "/en" : ""}/services/${resolvedService}`} onClick={() => track("portfolio_service_open", { category, service: resolvedService })}>{en ? "Service" : "الخدمة"}<ArrowIcon /></Link>
     </div></div></div>
@@ -283,27 +283,43 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
     ? "Hello Hassn, I viewed your portfolio and would like to create a similar video."
     : "مرحبًا حسن، شاهدت أعمالك وأرغب في تنفيذ فيديو مشابه. أود معرفة التفاصيل والتكلفة.";
   const whatsappUrl = `https://wa.me/971505918238?text=${encodeURIComponent(whatsappMessage)}`;
+  const highlights = [
+    { slug: "fm-restaurant-ajman-live-event-video", ar: "أمسية مطعم FM في عجمان", en: "A music night at FM, Ajman",
+      detail: en ? "See how stage shots and audience reactions fit into a 42-second event Reel." : "كيف جمعتُ بين لقطات المسرح وتفاعل الجمهور في ريل مدته 42 ثانية." },
+    { slug: "ggbs-smart-factory-industrial-promo", ar: "مصنع GGBS الذكي", en: "Inside the GGBS smart factory",
+      detail: en ? "Follow the material from source to market through motion graphics and AI visuals." : "تتبّع رحلة المادة من المصدر إلى السوق بالموشن جرافيك ومشاهد الذكاء الاصطناعي." },
+    { slug: "dental-awareness-motion-graphics", ar: "التوعية بصحة الأسنان", en: "Dental awareness in motion",
+      detail: en ? "Watch a 26-second animation designed to explain one dental care message." : "شاهد كيف تشرح الرسوم المتحركة فكرة واحدة عن العناية بالأسنان خلال 26 ثانية." },
+  ];
+  const collectionUrl = en ? "https://hassneditor.com/en/works" : "https://hassneditor.com/works";
   const portfolioStructuredData = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: en ? "HASSN EDITOR video portfolio" : "أعمال الفيديو — HASSN EDITOR",
-    numberOfItems: indexedProjects.length,
-    itemListOrder: "https://schema.org/ItemListOrderAscending",
-    itemListElement: indexedProjects.map((project, index) => {
-      const projectUrl = `https://hassneditor.com${projectPath(project, en ? "en" : "ar")}`;
-      return {
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "CreativeWork",
-        "@id": projectUrl,
-        name: en ? project.titleEn : project.titleAr,
-        url: projectUrl,
-        creator: { "@id": "https://hassneditor.com/#hassn-editor" },
-        publisher: { "@id": "https://hassneditor.com/#business" },
-      },
-    };
-    }),
+    "@type": "CollectionPage",
+    "@id": `${collectionUrl}#webpage`,
+    url: collectionUrl,
+    inLanguage: en ? "en-AE" : "ar-AE",
+    name: en ? "Hassn Editor video portfolio" : "معرض أعمال حسن إيديتور",
+    mainEntity: {
+      "@type": "ItemList",
+      name: en ? "HASSN EDITOR video portfolio" : "أعمال الفيديو — HASSN EDITOR",
+      numberOfItems: indexedProjects.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: indexedProjects.map((project, index) => {
+        const projectUrl = `https://hassneditor.com${projectPath(project, en ? "en" : "ar")}`;
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            "@id": `${projectUrl}#project-details`,
+            name: en ? project.titleEn : project.titleAr,
+            url: projectUrl,
+            creator: { "@id": "https://hassneditor.com/#hassn-editor" },
+            publisher: { "@id": "https://hassneditor.com/#business" },
+          },
+        };
+      }),
+    },
   };
 
   return (
@@ -315,7 +331,7 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
       <section className="works-hero">
         <p className="eyebrow">HASSN EDITOR / PORTFOLIO</p>
         <h1>{en ? <>Selected <em>video projects</em></> : <>أعمال فيديو <em>مختارة</em></>}</h1>
-        <p>{en ? "Filming, editing, motion graphics and AI. Choose a project and watch the work." : "تصوير ومونتاج وموشن غرافيك وذكاء اصطناعي. اختر عملًا وشاهد التنفيذ."}</p>
+        <p>{en ? "From live music in Ajman to real estate in Sharjah. Watch the films and explore the editing, motion graphics and AI work behind them." : "من أمسيات مطاعم عجمان إلى إعلانات العقارات في الشارقة. شاهد الفيديوهات واكتشف تفاصيل التصوير والمونتاج والموشن جرافيك والذكاء الاصطناعي في كل مشروع."}</p>
       </section>
 
       <section className="portfolio-filters" id="portfolio-start" aria-label={en ? "Filter work" : "تصفية الأعمال"}>
@@ -326,6 +342,16 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
         <p className="portfolio-count" role="status" aria-live="polite">{en ? `Showing ${Math.min(visibleCount, selection.length)} of ${allVideos.length} projects` : `عرض ${Math.min(visibleCount, selection.length)} من ${allVideos.length} عملًا`}</p>
         <div className="portfolio-grid">{selection.slice(0, visibleCount).map(({ video, list }, index) => <VideoCard key={video.id} video={video} index={index} en={en} category={list.category} categoryLabel={en ? list.en : list.ar} serviceSlug={list.serviceSlug} serviceLabel={en ? list.serviceEn : list.serviceAr} />)}</div>
         {visibleCount < selection.length && <button className="portfolio-load-more secondary-button" type="button" onClick={() => setVisibleCount(count => Math.min(count + 8, selection.length))}>{en ? "Show more work" : "عرض المزيد من الأعمال"}<span>+8</span></button>}
+      </section>}
+      {filter === "selected" && <section className="portfolio-stories" aria-labelledby="portfolio-stories-title">
+        <h2 id="portfolio-stories-title">{en ? "Behind three projects" : "كيف نُفّذت هذه الأعمال؟"}</h2>
+        <div>{highlights.map((story) => {
+          const work = indexedProjects.find(project => project.slug === story.slug);
+          return work && <Link key={story.slug} prefetch={false} href={projectPath(work, initialLanguage)}>
+            <strong>{en ? story.en : story.ar}<ArrowIcon /></strong>
+            <span>{story.detail}</span>
+          </Link>;
+        })}</div>
       </section>}
       <details className="portfolio-archive" open={filter !== "selected"}>
         <summary onClick={(event) => { event.preventDefault(); chooseFilter(filter === "selected" ? "all" : "selected"); }}>{en ? "Explore all work by specialty" : "استكشف جميع الأعمال حسب التخصص"}<span>{allVideos.length}</span></summary>
