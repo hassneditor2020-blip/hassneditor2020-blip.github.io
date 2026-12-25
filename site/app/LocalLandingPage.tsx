@@ -18,6 +18,8 @@ type LandingContent = {
   metaDescriptionEn?: string;
   leadAr: string;
   leadEn: string;
+  overviewAr?: string;
+  overviewEn?: string;
   summaryAr: string;
   summaryEn: string;
   benefitsAr: string[];
@@ -38,10 +40,14 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     slug: "videographer-ajman",
     titleAr: "مصور فيديو في عجمان",
     titleEn: "Videographer in Ajman",
-    leadAr: "تصوير فيديو وريلز للشركات والمنتجات والفعاليات في عجمان بموعد مسبق، من خطة اللقطات إلى المونتاج والألوان والصوت ونسخ جاهزة للنشر.",
-    leadEn: "Video and Reels filming for businesses, products and events in Ajman by appointment, from shot planning to editing, color, sound and publish-ready delivery.",
-    summaryAr: "أخطط كل جلسة تصوير بحسب هدف الفيديو والمنصة والجمهور، ثم أصور المكان أو المنتج أو الفعالية ضمن قائمة لقطات واضحة. يكتمل العمل بالمونتاج والمعالجة اللونية وتصميم الصوت حتى تحصل على فيديو متكامل بدل لقطات منفصلة.",
-    summaryEn: "Every shoot is planned around the video goal, platform and audience, then captured through a purposeful shot list. Editing, color grading and sound design complete the work as one finished video rather than a collection of disconnected shots.",
+    metaTitleAr: "مصور فيديو في عجمان للمطاعم والفعاليات",
+    metaTitleEn: "Ajman Videographer for Restaurants & Events | Hassn Editor",
+    overviewAr: "كيف أصوّر أمسية في مطعم؟",
+    overviewEn: "Planning a restaurant shoot around service",
+    leadAr: "أصوّر ريلز الطعام وحفلات المطاعم والفعاليات في عجمان بموعد مسبق. شاهد نماذج من مطعم دايموند ومطعم FM، ثم أرسل موعدك وموقعك لطلب عرض سعر.",
+    leadEn: "I film food Reels, live music and events in Ajman by appointment. Watch examples from Diamond and FM restaurants, then send your venue and date for a quote.",
+    summaryAr: "أصوّر تفاصيل تحضير الطبق قبل بدء الازدحام، وأترك وقتًا لالتقاط لحظة التقديم. في الأمسيات الموسيقية أتفق معكم على توقيت الفقرات المهمة وأربط في المونتاج بين أداء الفرقة وتفاعل الجمهور.",
+    summaryEn: "For a food Reel, I plan the kitchen shots before the rush and catch the dish as it arrives at the table. For a music night, I use the running order to plan the key moments and cut between the performers and the audience.",
     benefitsAr: ["تصوير احترافي داخل عجمان", "خطة لقطات تناسب هدف المشروع", "مونتاج ومعالجة ألوان وتصميم صوت", "نسخ عمودية وأفقية جاهزة للنشر"],
     benefitsEn: ["Professional filming in Ajman", "A shot plan shaped around the project goal", "Editing, color grading and sound design", "Vertical and horizontal publish-ready versions"],
     idealAr: ["المطاعم والكافيهات", "الحفلات والفعاليات", "إعلانات المنتجات", "فيديوهات الشركات والعقارات"],
@@ -50,7 +56,7 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     worksAnchor: "restaurant-events",
     area: "Ajman",
     guideSlug: "prepare-reels-video-shoot",
-    relatedProjectSlugs: ["fm-restaurant-ajman-live-event-video", "cinematic-food-videography-restaurant-ad", "fm-restaurant-live-music-videography", "fm-restaurant-fajita-food-videography"],
+    relatedProjectSlugs: ["fm-restaurant-ajman-live-event-video", "diamond-restaurant-ajman-cinematic-reel", "fm-restaurant-live-music-videography", "fm-restaurant-fajita-food-videography"],
     faqsAr: [
       ["هل تتوفر خدمة التصوير داخل عجمان؟", "نعم. يمكن تنسيق تصوير المطاعم والفعاليات والمنتجات وفيديوهات الشركات داخل عجمان، مع الاتفاق مسبقًا على الموقع ونطاق التنفيذ."],
       ["هل تشمل الخدمة المونتاج بعد التصوير؟", "نعم. يمكن تنفيذ التصوير والمونتاج ومعالجة الألوان والصوت وتسليم المقاسات المطلوبة ضمن مسار واحد."],
@@ -66,10 +72,14 @@ export const localLandingCatalog: Record<string, LandingContent> = {
   "slug": "videographer-sharjah",
   "titleAr": "مصور فيديو في الشارقة",
   "titleEn": "Videographer in Sharjah",
-  "leadAr": "تصوير ريلز وفيديو للشركات والمنتجات والفعاليات في الشارقة بموعد مسبق، مع المونتاج وتجهيز المحتوى للنشر.",
-  "leadEn": "On-location Reels and video filming for businesses, products and events in Sharjah by appointment, with editing and publish-ready delivery.",
-  "summaryAr": "للمشاريع التجارية والصناعية في الشارقة، يبدأ التخطيط بتحديد الرسالة والموقع واللقطات المطلوبة. يمكن الجمع بين تصوير الموقع أو المنتج والموشن جرافيك لتوضيح الخدمات أو مراحل العمل.",
-  "summaryEn": "For commercial and industrial projects in Sharjah, planning starts with the message, location and required shots. Location or product footage can be combined with motion graphics to explain services or production steps.",
+  "metaTitleAr": "مصور فيديو في الشارقة للشركات والعقارات",
+  "metaTitleEn": "Sharjah Videographer for Business & Real Estate | Hassn Editor",
+  "overviewAr": "كيف يعرّف الفيديو المشتري بالموقع؟",
+  "overviewEn": "Showing a property in context",
+  "leadAr": "تصوير فيديو للشركات والعقارات والمنتجات في الشارقة بموعد مسبق. شاهد كيف استخدمت المونتاج والرسوم في تسويق مشاريع الصجعة والقاسمية.",
+  "leadEn": "Book an on-site shoot for a business, property or product in Sharjah. Explore the editing and graphics behind my Al Sajaa and Al Qasimia property videos.",
+  "summaryAr": "لإعلان أرض صناعية، نحدّد معًا أهم ما يريد المشتري معرفته عن الموقع وطريق الوصول والمساحة. أرتّب اللقطات من المشهد العام إلى التفاصيل، وأضيف بيانات العقار التي تعتمدونها إلى المشاهد المناسبة.",
+  "summaryEn": "For an industrial plot, we start with the questions a buyer will ask about location, access and size. I move from a wide view of the area to property details and place the figures you approve alongside the shots they describe.",
   "benefitsAr": [
     "تنسيق التصوير في الشارقة مسبقًا",
     "فيديو تعريفي للشركات والمنتجات",
@@ -93,7 +103,7 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     "Events and real estate projects"
   ],
   "serviceSlug": "videography",
-  "worksAnchor": "restaurant-events",
+  "worksAnchor": "realestate",
   "area": "Sharjah",
   "relatedProjectSlugs": ["al-sajaa-industrial-land-promo", "al-qasimia-cinematic-real-estate-promo"],
   "guideSlug": "prepare-reels-video-shoot",
@@ -122,10 +132,16 @@ export const localLandingCatalog: Record<string, LandingContent> = {
   "slug": "videographer-dubai",
   "titleAr": "مصور فيديو في دبي",
   "titleEn": "Videographer in Dubai",
-  "leadAr": "تصوير فيديو وريلز في دبي بموعد مسبق للعلامات التجارية والمنتجات والفعاليات، مع مونتاج يناسب منصات النشر.",
-  "leadEn": "Scheduled video and Reels filming in Dubai for brands, products and events, with editing suited to each publishing platform.",
-  "summaryAr": "للحملات والمحتوى التجاري في دبي، يمكن الاتفاق على قائمة لقطات ومقاسات متعددة قبل التصوير، ثم تجهيز نسخ مختصرة للإعلانات والريلز ونسخ عرضية للموقع عند الحاجة. يُنسّق الموقع والموعد وأي متطلبات تصوير قبل التنفيذ.",
-  "summaryEn": "For campaigns and commercial content in Dubai, agree on a shot list and delivery formats before filming, then prepare short versions for ads and Reels and landscape versions for websites where needed. Location, timing and filming requirements are coordinated before production.",
+  "metaTitleAr": "مصور فيديو في دبي للريلز والفعاليات والمنتجات",
+  "metaTitleEn": "Dubai Videographer for Reels, Products & Events | Hassn Editor",
+  "metaDescriptionAr": "احجز تصوير ريلز أو إعلان منتج أو تغطية فعالية في دبي مع حسن إيديتور. شاهد نماذج الأعمال واطلب عرض سعر للتصوير والمونتاج عبر واتساب.",
+  "metaDescriptionEn": "Book a Dubai videographer for product launches, events and restaurant Reels. View the portfolio and get a filming and editing quote on WhatsApp.",
+  "overviewAr": "كيف نخطط لتصوير إطلاق منتج في دبي؟",
+  "overviewEn": "Planning a product launch shoot in Dubai",
+  "leadAr": "أصوّر إعلانات المنتجات وريلز المطاعم وفعاليات الشركات في دبي بموعد مسبق. أرسل موقع التصوير وموعد الفعالية وعدد الفيديوهات المطلوبة لأقدّر تكلفة التصوير والمونتاج.",
+  "leadEn": "I film product launches, restaurant Reels and corporate events in Dubai by appointment. Send your venue, date and number of videos for a filming and editing quote.",
+  "summaryAr": "عند إطلاق منتج في دبي، أبدأ بلقطات قريبة للمنتج قبل حضور الضيوف. أثناء الفعالية أركّز على لحظة الكشف عنه وتجربة الحضور له. نختار مسبقًا ما سيظهر في الريل العمودي وما يحتاج إلى لقطة أوسع لفيديو الموقع.",
+  "summaryEn": "For a Dubai product launch, I plan close-ups before guests arrive, then cover the reveal and the first hands-on reactions. We decide which shots need a vertical crop for Reels and where a wider shot will work better on your website.",
   "benefitsAr": [
     "تنسيق جلسة التصوير في دبي بموعد مسبق",
     "تصوير منتجات ومحتوى تجاري",
@@ -149,28 +165,28 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     "Content creators"
   ],
   "serviceSlug": "videography",
-  "worksAnchor": "restaurant-events",
+  "worksAnchor": "ads",
   "area": "Dubai",
   "relatedProjectSlugs": ["fm-restaurant-ajman-live-event-video", "swiss-product-story-ad"],
   "guideSlug": "prepare-reels-video-shoot",
   "faqsAr": [
     [
-      "هل التصوير متاح في دبي؟",
-      "نعم، بموعد مسبق وبعد الاتفاق على موقع التصوير ونطاق العمل."
+      "ما المعلومات اللازمة لحجز التصوير في دبي؟",
+      "أرسل اسم الموقع والتاريخ وفترة التصوير المتاحة وبرنامج الفعالية. إذا كان المكان يتطلب تنسيقًا للدخول أو موافقة على التصوير، نحدد المسؤول عن ترتيبها قبل تثبيت الموعد."
     ],
     [
-      "هل يمكن تسليم ريلز جاهزة للنشر؟",
-      "نعم، يمكن الاتفاق على المقاسات والمدة وعدد النسخ قبل التنفيذ."
+      "هل يمكن تجهيز ريلز وفيديو للموقع من جلسة واحدة؟",
+      "نعم. نتفق على عدد المقاطع ومدتها قبل التصوير ونخطط لتكوين اللقطات بمقاس 9:16 للريلز و16:9 للموقع حتى تبقى التفاصيل المهمة واضحة في النسختين."
     ]
   ],
   "faqsEn": [
     [
-      "Is filming available in Dubai?",
-      "Yes, by appointment after agreeing on the location and scope."
+      "What do you need to book a shoot in Dubai?",
+      "Send the venue, date, access window and event schedule. If the venue requires permission to film, we agree who will arrange it before confirming the shoot."
     ],
     [
-      "Can you deliver publish-ready Reels?",
-      "Yes, formats, duration and deliverables can be agreed before production."
+      "Can one shoot cover Reels and a website video?",
+      "Yes. We agree on lengths and deliverables in advance and plan framing for both 9:16 Reels and a 16:9 website video so that key details stay in view."
     ]
   ]
 },
@@ -194,10 +210,15 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     slug: "video-editing-uae",
     titleAr: "مونتاج فيديو في الإمارات",
     titleEn: "Video Editing in the UAE",
-    leadAr: "خدمة مونتاج احترافية للعملاء في جميع الإمارات، تشمل بناء الإيقاع ومعالجة الصورة والصوت وتجهيز الفيديو لكل منصة.",
-    leadEn: "Professional video editing for clients across the UAE, including pacing, visual and sound finishing, and platform-specific delivery.",
-    summaryAr: "أستقبل المواد المصورة من أي إمارة وأحوّلها إلى فيديو منظم يخدم هدف الحملة والجمهور. وعندما يحتاج المشروع إلى تصوير، يمكن تنسيقه في عجمان والشارقة ودبي بموعد مسبق.",
-    summaryEn: "Footage can be supplied from anywhere in the Emirates and shaped into a focused video for your campaign and audience. Filming can also be coordinated in Ajman, Sharjah or Dubai by appointment when required.",
+    metaTitleAr: "مونتاج فيديو في الإمارات للريلز وإعلانات الشركات",
+    metaTitleEn: "Video Editing Services in Dubai & the UAE | Hassn Editor",
+    metaDescriptionEn: "Turn raw footage into Reels, product ads or corporate videos. View editing samples and request a remote video editing quote from Dubai or anywhere in the UAE.",
+    overviewAr: "ماذا أرسل للحصول على سعر المونتاج؟",
+    overviewEn: "What to send for an editing quote",
+    leadAr: "أرسل لقطاتك من دبي أو أي إمارة لأحوّلها إلى ريلز أو إعلان منتج أو فيديو شركة. يشمل المونتاج اختيار اللقطات وضبط الألوان والصوت وتجهيز النسخ المطلوبة للنشر.",
+    leadEn: "Send footage from Dubai or anywhere in the UAE for a product ad, a Reel or a company film. I select the shots, edit the story, balance sound and colour and export for each platform.",
+    summaryAr: "أرسل رابطًا للملفات مع مدة اللقطات الأصلية، والمدة التي تريدها للفيديو، ومثالًا على الإيقاع الذي تفضّله. حدّد إن كنت تحتاج إلى ترجمة أو عناوين متحركة أو أكثر من مقاس ليشمل عرض السعر كل نسخة.",
+    summaryEn: "Share a link to your footage, its total running time, the target length and an example of the pace you like. Tell me if you need captions, animated titles or alternative edits for different platforms so I can price each deliverable.",
     benefitsAr: ["تنفيذ عن بُعد لجميع الإمارات", "قص وإيقاع وسرد بصري", "ألوان وصوت وعناوين", "نسخ طولي وعرضي ومربع"],
     benefitsEn: ["Remote delivery across the UAE", "Editing, pacing and visual storytelling", "Color, sound and titles", "Vertical, horizontal and square formats"],
     idealAr: ["إعلانات المنتجات", "محتوى الشركات", "ريلز السوشيال ميديا", "الفيديوهات التعليمية"],
@@ -279,8 +300,8 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     metaTitleEn: "Industrial & HSE Video Production UAE",
     metaDescriptionAr: "إنتاج فيديو صناعي للمصانع والشركات في الإمارات، وفيديوهات توعية الصحة والسلامة والبيئة HSE وفق محتوى معتمد. شاهد مشروع GGBS واطلب عرضًا.",
     metaDescriptionEn: "Industrial and HSE video production for UAE businesses: process explainers, safety awareness, motion graphics and editing. Watch GGBS and request a quote.",
-    leadAr: "فيديوهات صناعية وفيديوهات شركات تحوّل العمليات والمفاهيم التقنية إلى قصة بصرية واضحة ومهنية وجاهزة للنشر.",
-    leadEn: "Industrial and corporate videos that turn complex processes and technical concepts into clear, professional, publish-ready visual stories.",
+    leadAr: "أنتج فيديوهات للمصانع والشركات الهندسية في الإمارات من لقطات الموقع والملفات التقنية. شاهد كيف يعرض فيديو مصنع GGBS مراحل الإنتاج في 49 ثانية.",
+    leadEn: "I turn site footage and technical material into videos for manufacturers and engineering firms in the UAE. See how the 49-second GGBS film takes viewers through a smart factory.",
     summaryAr: "أبدأ من فهم العملية الصناعية والجمهور والرسالة، ثم أبني تسلسل المشاهد والمونتاج والموشن والصوت بما يشرح الفكرة من دون تبسيط مخل أو ازدحام بصري. ويمكن دمج التصوير والمواد الهندسية والمشاهد المدعومة بالذكاء الاصطناعي بحسب طبيعة المشروع.",
     summaryEn: "I begin by understanding the industrial process, audience and message, then shape the scene sequence, editing, motion and sound so the idea remains accurate without becoming visually dense. Filming, technical assets and AI-assisted visuals can be combined when the project requires them.",
     benefitsAr: ["تبسيط العمليات والمفاهيم التقنية", "مونتاج وموشن جرافيك للشركات", "مشاهد مدعومة بالذكاء الاصطناعي عند الحاجة", "تصميم صوت ونسخ جاهزة للعروض والمنصات"],
@@ -288,7 +309,7 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     idealAr: ["المصانع والمنشآت الصناعية", "الشركات الهندسية والاستشارية", "مشاريع الاستدامة والتقنيات الحديثة", "العروض التعريفية والترويجية للشركات"],
     idealEn: ["Factories and industrial facilities", "Engineering and consulting companies", "Sustainability and technology projects", "Corporate explainers and promotional films"],
     serviceSlug: "ai-video",
-    worksAnchor: "ai",
+    worksAnchor: "industry",
     area: "United Arab Emirates",
     guideSlug: "industrial-video-production-guide",
     relatedProjectSlugs: ["ggbs-smart-factory-industrial-promo", "professional-ai-adobe-video-production"],
@@ -309,10 +330,14 @@ export const localLandingCatalog: Record<string, LandingContent> = {
     slug: "real-estate-video-editing-uae",
     titleAr: "مونتاج فيديو عقاري في الإمارات",
     titleEn: "Real Estate Video Editing in the UAE",
-    leadAr: "مونتاج وموشن جرافيك للفيديوهات العقارية يبرز الموقع والمزايا والفرصة الاستثمارية ضمن محتوى واضح ومناسب للهاتف.",
-    leadEn: "Real-estate editing and motion graphics that highlight location, benefits and investment value in clear, mobile-first video content.",
-    summaryAr: "يحتاج الفيديو العقاري إلى ترتيب المعلومات بحسب ما يهم المشتري أو المستثمر: الموقع، نوع العقار، المزايا وطريقة التواصل. أبني هذا التسلسل بإيقاع مناسب وعناوين مقروءة وموشن وصوت يساعدان على إبراز الفرصة من دون إغراق المشاهد بالتفاصيل.",
-    summaryEn: "A real-estate video should prioritize what buyers and investors need: location, property type, benefits and the next contact step. I structure these details through purposeful pacing, readable titles, motion and sound without overwhelming the viewer.",
+    metaTitleAr: "مونتاج فيديو عقاري في الإمارات للأراضي والمشاريع",
+    metaTitleEn: "Real Estate Video Editing in the UAE | Hassn Editor",
+    leadAr: "أحوّل صور العقار والمخططات ولقطات الموقع إلى إعلان يعرّف المشتري بالمكان والمساحة. شاهد نماذج لأراضٍ صناعية في الصجعة والقاسمية بالشارقة.",
+    leadEn: "Turn property photos, plans and site footage into real estate videos for Reels and sales presentations. Watch two land campaigns from Al Sajaa and Al Qasimia in Sharjah.",
+    overviewAr: "كيف يبدأ العمل من مخطط وصور؟",
+    overviewEn: "From a site plan to a property Reel",
+    summaryAr: "أرسل المخطط وصور الموقع والبيانات المعتمدة للإعلان. أبدأ بخريطة توضّح موقع العقار، ثم أربط الصور بمعلومات المساحة والمزايا. أختم بطريقة التواصل وأراجع وضوح الأرقام على شاشة الهاتف.",
+    summaryEn: "Send the floor or site plan, property images and approved listing details. I use a map to establish the location, match each benefit to a shot and check that dimensions and contact details are readable on a phone.",
     benefitsAr: ["ترتيب معلومات العقار والأرض بوضوح", "عناوين وخرائط وموشن جرافيك", "مقاس عمودي للريلز والإعلانات", "مونتاج مناسب للعروض العقارية والاستثمارية"],
     benefitsEn: ["Clear property and land information", "Titles, maps and motion graphics", "Vertical formats for Reels and ads", "Editing for property and investment offers"],
     idealAr: ["المطورون والمسوقون العقاريون", "الأراضي الصناعية والاستثمارية", "الوسطاء وأصحاب العقارات", "حملات البيع والتعريف بالمشاريع"],
@@ -478,14 +503,14 @@ export default function LocalLandingPage({ slug, language = "ar" }: { slug: stri
         <p className="eyebrow">HASSN EDITOR / UAE</p>
         <h1>{title}</h1>
         <p className="service-lead">{lead}</p>
-        <ServiceArea language={language} />
+        <ServiceArea language={language} currentPath={slug} />
         <div className="service-hero-actions"><a className="primary-button" href={whatsappUrl} target="_blank" rel="noreferrer">{en ? "Request a custom quote" : "اطلب عرض سعر مخصص"}</a><Link prefetch={false} className="secondary-button" href={`${prefix}/works#${content.worksAnchor}`}>{en ? "View related work" : "شاهد أعمالًا مرتبطة"}</Link>{content.serviceSlug === "videography" && <a className="secondary-button" href="tel:+971505918238">{en ? "Call to discuss filming" : "اتصل لمناقشة التصوير"}</a>}</div>
       </section>
 
       {relatedProjects.length > 0 && <ProjectHighlights projects={relatedProjects} language={language} showDetails={content.serviceSlug !== "videography" || content.area === "Sharjah" || content.area === "Dubai"} heading={content.area === "Sharjah" || content.area === "Dubai" ? (en ? "Relevant examples from my portfolio" : "نماذج مرتبطة من معرض أعمالي") : undefined} />}
 
       <section className="service-overview">
-        <div><p className="eyebrow">LOCAL SERVICE</p><h2>{en ? "A service shaped around your project" : "خدمة مبنية حول احتياج مشروعك"}</h2><p className="service-summary">{summary}</p></div>
+        <div><p className="eyebrow">LOCAL SERVICE</p><h2>{en ? (content.overviewEn || "A service shaped around your project") : (content.overviewAr || "خدمة مبنية حول احتياج مشروعك")}</h2><p className="service-summary">{summary}</p></div>
         <div className="service-facts"><span><strong>{content.area === "United Arab Emirates" ? "UAE" : content.area.toUpperCase()}</strong><small>{en ? "Service area" : "نطاق الخدمة"}</small></span><span><strong>+500</strong><small>{en ? "Projects completed" : "عمل منجز"}</small></span><span><strong>2020</strong><small>{en ? "Experience since" : "خبرة منذ"}</small></span></div>
       </section>
 
