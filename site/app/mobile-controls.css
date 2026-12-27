@@ -155,7 +155,7 @@ body > #ward-chat-root .ward-chat__launcher-icon {
   height: calc(var(--contact-size) - 10px);
 }
 body > #ward-chat-root .ward-chat__launcher-copy { display: none; }
-body > #ward-chat-root[data-open="true"] { z-index: 121; }
+body > aside#ward-chat-root[data-open="true"] { z-index: 121; }
 body > #ward-chat-root .ward-chat__panel {
   position: fixed;
   --panel-space: calc(var(--ward-height, 100dvh) - var(--contact-bottom) - var(--contact-size) - 12px);
