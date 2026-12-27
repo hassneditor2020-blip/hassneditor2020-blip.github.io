@@ -83,6 +83,7 @@ export default function WardChat() {
   const initializingRef = useRef(false);
   const mountedLanguageRef = useRef<string | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
+  const launcherRef = useRef<HTMLButtonElement | null>(null);
   const nativeFetchRef = useRef<typeof window.fetch | null>(null);
   const connectionCheckRef = useRef<Promise<boolean> | null>(null);
   const connectionStateRef = useRef<ConnectionState>("unknown");
@@ -113,7 +114,25 @@ export default function WardChat() {
 
   useEffect(() => {
     const panel = panelRef.current;
-    if (panel) panel.inert = !open;
+    if (!panel) return;
+    panel.inert = !open;
+    if (!open) return;
+    panel.querySelector<HTMLButtonElement>(".ward-chat__close")?.focus({ preventScroll: true });
+
+    // Keep the composer and close button in view with a phone keyboard open.
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const adjustPanel = () => {
+      panel.style.setProperty("--ward-top", viewport.offsetTop + "px");
+      panel.style.setProperty("--ward-height", viewport.height + "px");
+    };
+    adjustPanel();
+    viewport.addEventListener("resize", adjustPanel);
+    viewport.addEventListener("scroll", adjustPanel);
+    return () => {
+      viewport.removeEventListener("resize", adjustPanel);
+      viewport.removeEventListener("scroll", adjustPanel);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -284,12 +303,16 @@ export default function WardChat() {
   }, [connectionState, en, language, open, retryCount]);
 
   useEffect(() => {
+    if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        launcherRef.current?.focus({ preventScroll: true });
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, []);
+  }, [open]);
 
   useEffect(
     () => () => {
@@ -331,12 +354,12 @@ export default function WardChat() {
           <span className="ward-chat__mark" aria-hidden="true">W</span>
           <span className="ward-chat__identity">
             <strong id="ward-chat-title">WARD</strong>
-            <small>AI Assistant by Hassn Editor</small>
+            <small>{en ? "AI Assistant by Hassn Editor" : "المساعد الذكي لحسن إيديتور"}</small>
           </span>
           <button
             className="ward-chat__close"
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={() => { setOpen(false); launcherRef.current?.focus({ preventScroll: true }); }}
             aria-label={en ? "Close WARD chat" : "إغلاق محادثة WARD"}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -384,6 +407,7 @@ export default function WardChat() {
       </section>
 
       <button
+        ref={launcherRef}
         className="ward-chat__launcher"
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -414,6 +438,8 @@ export default function WardChat() {
               width={48}
               height={48}
               sizes="48px"
+              loading="eager"
+              fetchPriority="low"
               unoptimized
               draggable={false}
             />
