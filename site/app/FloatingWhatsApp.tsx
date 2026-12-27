@@ -1,9 +1,43 @@
 "use client";
 
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { trackEvent } from "./analyticsEvents";
 
 export default function FloatingWhatsApp({ language }: { language: "ar" | "en" }) {
   const en = language === "en";
+  const pathname = usePathname();
+
+  // Coordinate both launchers without re-rendering or measuring on each scroll.
+  useEffect(() => {
+    const body = document.body;
+    const player = document.querySelector(".project-watch-stage, .showreel-player");
+    const observer = player && "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          body.toggleAttribute("data-player-out-of-view", !entry.isIntersecting);
+        })
+      : null;
+    if (player) observer?.observe(player);
+
+    let timer = 0;
+    const restore = () => {
+      body.removeAttribute("data-contact-scrolling");
+      timer = 0;
+    };
+    const compact = () => {
+      if (!timer) body.setAttribute("data-contact-scrolling", "");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(restore, 180);
+    };
+    window.addEventListener("scroll", compact, { passive: true });
+    return () => {
+      observer?.disconnect();
+      body.removeAttribute("data-player-out-of-view");
+      window.removeEventListener("scroll", compact);
+      window.clearTimeout(timer);
+      restore();
+    };
+  }, [pathname]);
   const message = en
     ? "Hello Hassn, I visited your website and would like to discuss a video project."
     : "مرحبًا حسن، شاهدت أعمالك على الموقع وأرغب في مناقشة مشروع فيديو.";
