@@ -14,13 +14,14 @@ import "./watch-pages.css";
 import "./search-growth.css";
 import "./subpages-midnight-gold.css";
 import VideoViewerProvider from "./VideoViewer";
-import FloatingWhatsApp from "./FloatingWhatsApp";
 import "./ward-chat.css";
 import "./mobile-performance.css";
+import "./interface.css";
+import "./gallery-polish.css";
+import "./mobile-controls.css";
 import CookieConsent from "./CookieConsent";
 import AnalyticsTracker from "./AnalyticsTracker";
 import { googleProfileUrl, filmingAreas } from "./ServiceArea";
-import WardChat from "./WardChat";
 import ScrollReveal from "./ScrollReveal";
 
 const officialProfiles = [
@@ -128,8 +129,6 @@ export default function RootLayout({
         <CookieConsent language={language} />
         <VideoViewerProvider>{children}</VideoViewerProvider>
         <ScrollReveal />
-        <FloatingWhatsApp language={language} />
-        <WardChat />
         <AnalyticsTracker />
       </body>
     </html>
