@@ -4,6 +4,7 @@ import { ArrowIcon } from "./PortfolioIcons";
 const projects = [
   {
     key: "syria-store",
+    logo: "/syria-store-logo.svg",
     url: "https://www.syriastoreonline.com/",
     shortAr: "متجر إلكتروني",
     shortEn: "Online store",
@@ -19,6 +20,7 @@ const projects = [
   },
   {
     key: "kokab-fodool",
+    logo: "/kokab-fodool-review-logo.webp",
     url: "https://kokabfodool.com/",
     shortAr: "موقع وتطبيق تعليمي",
     shortEn: "Learning site & app",
@@ -61,13 +63,7 @@ export default function DigitalProjects({ language = "ar", compact = false }: { 
                 <span className="digital-project-screen-lines" aria-hidden="true"><i /><i /><i /></span>
               </a>
               <div className="digital-project-copy">
-                {!compact && <span className="digital-card-icon" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    {project.key === "syria-store"
-                      ? <path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3" />
-                      : <><circle cx="12" cy="12" r="7.5" /><ellipse cx="12" cy="12" rx="11.5" ry="3.3" transform="rotate(-32 12 12)" /><path d="M19 2v4m-2-2h4" /></>}
-                  </svg>
-                </span>}
+                {!compact && <img className="digital-card-icon" src={project.logo} alt="" width="38" height="38" loading="lazy" decoding="async" />}
                 <small>{en ? project.labelEn : project.labelAr}</small>
                 <h3>{title}</h3>
                 {!compact && <span className="digital-card-caption">{en ? project.shortEn : project.shortAr}</span>}
