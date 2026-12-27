@@ -15,14 +15,22 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
   const { openVideo } = useVideoViewer();
   const [missingCovers, setMissingCovers] = useState<Record<string, boolean>>({});
   const [activeIndex, setActiveIndex] = useState(0);
+  const timeline = useRef<HTMLDivElement>(null);
+  const playlist = featuredReels.flatMap((reel) => {
+    const project = projectByVideoId(reel.videoId);
+    return project ? [{ videoId: reel.videoId, title: en ? reel.titleEn : reel.titleAr,
+      language, projectHref: projectPath(project, language), format: "portrait" as const }] : [];
+  });
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const container = list.current;
     if (!container) return;
     const updatePosition = () => {
-      const cards = Array.from(container.children);
+      const cards = container.children;
       const maxScroll = container.scrollWidth - container.clientWidth;
       const distance = Math.abs(container.scrollLeft);
+      const progress = maxScroll > 0 ? Math.min(1, distance / maxScroll) : 0;
+      timeline.current?.style.setProperty("--playhead", String(progress));
       if (distance <= 2 || maxScroll <= 2) {
         setActiveIndex(0);
         return;
@@ -35,7 +43,7 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
       const center = bounds.left + bounds.width / 2;
       let closestIndex = 0;
       let closestDistance = Infinity;
-      cards.forEach((card, index) => {
+      Array.from(cards).forEach((card, index) => {
         const rect = card.getBoundingClientRect();
         const difference = Math.abs(rect.left + rect.width / 2 - center);
         if (difference < closestDistance) {
@@ -78,7 +86,14 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
     </div>
     <p className="featured-intro">{en ? "Filming, editing and motion graphics from real projects." : "تصوير ومونتاج وموشن غرافيك من أعمالي."}</p>
     <div className="featured-reel-controls">
-      <span>{en ? "Swipe to explore" : "اسحب لاستعراض الأعمال"}</span>
+      <div className="reel-timeline" ref={timeline} role="group" aria-label={en ? "Project timeline" : "الخط الزمني للأعمال"}>
+        {featuredReels.map((reel, index) => (
+          <button type="button" key={reel.videoId} aria-label={en ? `Show ${reel.titleEn}` : `اعرض ${reel.titleAr}`}
+            aria-current={index === activeIndex ? "true" : undefined}
+            aria-controls="featured-reel-list" onClick={() => move(index - activeIndex)} />
+        ))}
+        <i aria-hidden="true" />
+      </div>
       <div>
         <button type="button" onClick={() => move(-1)} disabled={activeIndex === 0} aria-controls="featured-reel-list" aria-label={en ? "Previous project" : "العمل السابق"}>{en ? "‹" : "›"}</button>
         <span className="featured-reel-position" dir="ltr" role="status" aria-live="polite" aria-atomic="true" aria-label={en ? `Project ${activeIndex + 1} of ${featuredReels.length}` : `العمل ${activeIndex + 1} من ${featuredReels.length}`}>
@@ -94,7 +109,7 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
         const title = en ? reel.titleEn : reel.titleAr;
         return <article className="featured-reel-card" key={reel.videoId} data-video-id={reel.videoId}>
           <div className="featured-reel-frame">
-            <button className="featured-reel-poster" type="button" aria-label={`${en ? "Play" : "تشغيل"} ${title}`} onClick={() => { openVideo({ videoId: reel.videoId, title, language, projectHref: projectPath(project, language), format: "portrait" }); trackEvent("featured_video_play", { video_id: reel.videoId, category: reel.category, page_path: window.location.pathname }); }}>
+            <button className="featured-reel-poster" type="button" aria-label={`${en ? "Play" : "تشغيل"} ${title}`} onClick={(event) => { openVideo(playlist[index], playlist, event.currentTarget); trackEvent("featured_video_play", { video_id: reel.videoId, category: reel.category, page_path: window.location.pathname }); }}>
               <span className="featured-cover-fallback" aria-hidden="true"><small>HASSN EDITOR</small><strong>{title}</strong><span>{en ? "Video preview" : "معاينة الفيديو"}</span></span>
               {!missingCovers[reel.videoId] && <>
                 <img className="featured-reel-backdrop" src={videoCoverSource(reel.videoId, project.thumbnailUrl)} srcSet={videoThumbnailSrcSet(reel.videoId, project.thumbnailUrl)} sizes="(max-width: 600px) 190px, 210px" alt="" aria-hidden="true" width="404" height="720" loading="lazy" decoding="async" />
