@@ -30,9 +30,9 @@ export default function KokabFodoolFeature({ language, showService = false }: { 
         </div>
         <div className="cartoon-actions">
           <a className="primary-button" href={`https://wa.me/971505918238?text=${encodeURIComponent(inquiry)}`} target="_blank" rel="noopener noreferrer" data-contact-placement="cartoon_quote">
-            {en ? "Get a video quote" : "اطلب فيديو مشابهًا"}<ArrowIcon />
+            {en ? "Get a quote" : "اطلب فيديو مشابهًا"}<ArrowIcon />
           </a>
-          <Link prefetch={false} href={`${prefix}/services/ai-cartoon-characters`}>{en ? "Service details" : "تفاصيل الخدمة"}<ArrowIcon /></Link>
+          <Link prefetch={false} href={`${prefix}/services/ai-cartoon-characters`}>{en ? "View service" : "تفاصيل الخدمة"}<ArrowIcon /></Link>
         </div>
       </section>
     );
