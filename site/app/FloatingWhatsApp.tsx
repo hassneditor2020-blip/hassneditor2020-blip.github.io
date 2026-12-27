@@ -19,6 +19,33 @@ export default function FloatingWhatsApp({ language }: { language: "ar" | "en" }
       : null;
     if (player) observer?.observe(player);
 
+    // Keep the centre of the floating buttons clear of nearby mobile actions.
+    // Measure only when the viewport changes, never on a scroll event.
+    const actions = document.querySelectorAll(
+      '.hero-actions, .hero-video-links, .featured-reel-controls, #business-card a:not([href="#contact-content"]), #business-card button',
+    );
+    let actionObserver: IntersectionObserver | undefined;
+    const watchActions = () => {
+      actionObserver?.disconnect();
+      body.removeAttribute("data-contact-overlap");
+      if (window.innerWidth > 740 || !actions.length || !("IntersectionObserver" in window)) return;
+      const bounds = document.querySelector(".floating-whatsapp")?.getBoundingClientRect();
+      if (!bounds) return;
+      const mid = Math.round(bounds.top + bounds.height / 2);
+      const overlapping = new Set<Element>();
+      actionObserver = new IntersectionObserver((entries, active) => {
+        if (active !== actionObserver) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) overlapping.add(entry.target);
+          else overlapping.delete(entry.target);
+        }
+        body.toggleAttribute("data-contact-overlap", overlapping.size > 0);
+      }, { rootMargin: `${12 - mid}px 0px ${mid + 12 - window.innerHeight}px 0px` });
+      actions.forEach((action) => actionObserver?.observe(action));
+    };
+    watchActions();
+    if (actions.length) window.addEventListener("resize", watchActions);
+
     let timer = 0;
     const restore = () => {
       body.removeAttribute("data-contact-scrolling");
@@ -32,6 +59,10 @@ export default function FloatingWhatsApp({ language }: { language: "ar" | "en" }
     window.addEventListener("scroll", compact, { passive: true });
     return () => {
       observer?.disconnect();
+      window.removeEventListener("resize", watchActions);
+      actionObserver?.disconnect();
+      actionObserver = undefined;
+      body.removeAttribute("data-contact-overlap");
       body.removeAttribute("data-player-out-of-view");
       window.removeEventListener("scroll", compact);
       window.clearTimeout(timer);
