@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowIcon } from "./PortfolioIcons";
 import { projectByVideoId, projectPath } from "./projectData";
 import { videoCoverSource } from "./videoThumbnails";
@@ -17,6 +17,21 @@ export default function ColorComparison({ language }: { language: "ar" | "en" })
   const en = language === "en";
   const [index, setIndex] = useState(0);
   const [split, setSplit] = useState(44);
+  const frame = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    if (!frame.current || !window.IntersectionObserver) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      observer.disconnect();
+    }, { rootMargin: "480px 0px" });
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, []);
   const scene = scenes[index];
   const project = projectByVideoId(scene.id);
   if (!project) return null;
@@ -37,11 +52,14 @@ export default function ColorComparison({ language }: { language: "ar" | "en" })
           ))}
         </div>
       </div>
-      <div className="grade-frame" dir="ltr" data-look={scene.look} style={{ "--split": split + "%" } as CSSProperties}>
-        <img src={src} alt={en ? project.titleEn : project.titleAr} width="404" height="720" loading="lazy" decoding="async" />
-        <div className="grade-overlay" aria-hidden="true">
-          <img src={src} alt="" width="404" height="720" loading="lazy" decoding="async" />
-        </div>
+      <div ref={frame} className="grade-frame" dir="ltr" data-look={scene.look} style={{ "--split": split + "%" } as CSSProperties}>
+        {nearby && <>
+          <img src={src} alt={en ? project.titleEn : project.titleAr} width="404" height="720" decoding="async" />
+          <div className="grade-overlay" aria-hidden="true">
+            <img src={src} alt="" width="404" height="720" decoding="async" />
+          </div>
+        </>}
+        <noscript><img src={src} alt={en ? project.titleEn : project.titleAr} width="404" height="720" loading="lazy" /></noscript>
         <span className="grade-before" hidden={split < 20}>{en ? "Before" : "قبل"}</span>
         <span className="grade-after" hidden={split > 80}>{en ? "After" : "بعد"}</span>
         <div className="grade-line" aria-hidden="true"><b>‹ ›</b></div>
