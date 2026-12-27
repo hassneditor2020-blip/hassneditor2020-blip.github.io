@@ -18,103 +18,169 @@
 #ward-chat-root .ward-chat__mark { box-shadow: 0 5px 16px #d9b86c12; }
 #ward-chat-root .ward-chat__close { width: 44px; height: 44px; }
 
-/* Keep the shortcuts inside the sticky toolbar, out of the picture and page content. */
-body .site .unified-header .header-tools { gap: 6px; flex: none; }
-body .site .unified-header .floating-whatsapp,
-body .site .unified-header #ward-chat-root {
-  position: relative;
-  inset: auto;
-  flex: none;
+/* Equal tracks keep the logo on the viewport centreline in either language. */
+body .site .site-header.unified-header {
+  --bar-edge: max(clamp(14px, 4vw, 54px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --bar-height: 82px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  height: var(--bar-height);
+  min-height: var(--bar-height);
+  padding: 0 var(--bar-edge);
+  z-index: 100;
+}
+body .site .unified-header :is(.language-toggle, .mobile-menu-toggle) {
   margin: 0;
-  width: 44px;
+  padding: 0 15px;
+  min-width: 54px;
   height: 44px;
-  min-height: 44px;
-  z-index: auto;
-}
-body .site .unified-header .floating-whatsapp {
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  box-shadow: inset 0 1px #fff5, 0 3px 10px #d9b86c17;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.site .unified-header .floating-whatsapp svg { width: 22px; height: 22px; }
-body #ward-chat-root .ward-chat__launcher {
-  min-width: 44px;
-  min-height: 44px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  justify-content: center;
-  transform: none;
+body .site .unified-header .language-toggle { justify-self: start; }
+body .site .unified-header .mobile-menu-toggle { justify-self: end; }
+body .site .unified-header .mobile-menu-toggle span { font: inherit; color: inherit; }
+body .site .unified-header .mobile-menu-toggle svg { color: #edcc83; }
+body .site .unified-header :is(.language-toggle,.mobile-menu-toggle):is(:hover,:focus-visible,[aria-expanded="true"]) {
+  border-color: #dfbc74;
+  color: #ffe6ad;
 }
-body #ward-chat-root .ward-chat__launcher-icon { width: 34px; height: 34px; }
-body #ward-chat-root .ward-chat__launcher-copy { display: none; }
-body .site .site-header.unified-header:has(#ward-chat-root[data-open="true"]) {
-  z-index: 121;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  background: #101112;
+body .site .unified-header .brand {
+  justify-self: center;
+  flex-direction: column;
+  gap: 4px;
+  font: 700 10px/1.1 "Space Grotesk", sans-serif;
+  letter-spacing: .18em;
+  color: #f2d594;
 }
-body #ward-chat-root .ward-chat__panel {
+body .site .unified-header .brand-mark {
+  width: 64px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+}
+body .site .unified-header .brand-mark img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+  mix-blend-mode: normal;
+}
+body .site .site-header.unified-header .site-nav {
+  display: none;
+  position: absolute;
+  inset: calc(100% + 7px) var(--bar-edge) auto auto;
+  width: min(360px, 100% - 2 * var(--bar-edge));
+  margin: 0;
+  padding: 8px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px;
+}
+body .site .site-header.unified-header #main-navigation.open {
+  display: grid;
+  background: linear-gradient(130deg,#1c1c1b,#0d0e11);
+  max-height: calc(100dvh - var(--bar-height) - 18px - env(safe-area-inset-bottom, 0px));
+}
+body .site .site-header.unified-header .site-nav a {
+  min-height: 46px;
+  padding: 6px;
+  border: 1px solid #ffffff17;
+  border-radius: 8px;
+  background: #ffffff04;
+  color: #eceae5;
+  font-size: 14px;
+}
+body .site .site-header.unified-header .site-nav a:last-child { grid-column: 1 / -1; }
+body .site .site-header.unified-header .site-nav a:is(:hover,:focus-visible,[aria-current="page"]) {
+  background: #d9b86c1c;
+  border-color: #d9b86c66;
+  color: #f5d896;
+}
+@media (max-width: 1100px) {
+  body .site .site-header.unified-header { --bar-height: 68px; }
+  body .site .site-header.unified-header .brand { font-size: 9px; gap: 3px; }
+  body .site .site-header.unified-header .brand-mark { width: 56px; height: 33px; }
+  .site.works-page .portfolio-filters { top: 68px; }
+}
+@media (max-width: 600px) {
+  body .site .unified-header :is(.language-toggle,.mobile-menu-toggle) {
+    width: 46px;
+    min-width: 46px;
+    padding: 0;
+  }
+  body .site .unified-header .mobile-menu-toggle span { display: none; }
+}
+
+/* Both launchers are siblings of the page, outside the filtered sticky header. */
+body {
+  --contact-size: 54px;
+  --contact-edge: 22px;
+  --contact-bottom: calc(var(--contact-edge) + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 740px) {
+  body { --contact-size: 48px; --contact-edge: 12px; }
+}
+body > a.floating-whatsapp[data-contact-placement="floating"],
+body > aside#ward-chat-root[data-open] {
   position: fixed;
-  inset: calc(var(--ward-top, 0px) + 6px) max(9px, env(safe-area-inset-right)) auto auto;
+  bottom: var(--contact-bottom);
+  z-index: 90;
+}
+body > a.floating-whatsapp[data-contact-placement="floating"],
+body > #ward-chat-root .ward-chat__launcher {
+  width: var(--contact-size);
+  height: var(--contact-size);
+  min-width: var(--contact-size);
+  min-height: var(--contact-size);
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+body > a.floating-whatsapp[data-contact-placement="floating"] {
+  left: max(var(--contact-edge), env(safe-area-inset-left));
+  background: linear-gradient(135deg,#f3dd9f,#c99e4d);
+  color: #14110d;
+  box-shadow: inset 0 1px #fff6, 0 5px 16px #0006;
+}
+body > a.floating-whatsapp[data-contact-placement="floating"] svg { width: 25px; height: 25px; }
+body > aside#ward-chat-root[data-open] { right: max(var(--contact-edge), env(safe-area-inset-right)); }
+body > #ward-chat-root .ward-chat__launcher-icon {
+  width: calc(var(--contact-size) - 10px);
+  height: calc(var(--contact-size) - 10px);
+}
+body > #ward-chat-root .ward-chat__launcher-copy { display: none; }
+body > aside#ward-chat-root[data-open="true"] { z-index: 121; }
+body > #ward-chat-root .ward-chat__panel {
+  position: fixed;
+  --panel-space: calc(var(--ward-height, 100dvh) - var(--contact-bottom) - var(--contact-size) - 12px);
+  inset: calc(var(--ward-top, 0px) + max(6px, var(--panel-space) - 680px)) max(9px, env(safe-area-inset-right)) auto auto;
   width: min(406px, calc(100vw - 18px));
-  height: min(680px, calc(var(--ward-height, 100dvh) - 12px - env(safe-area-inset-bottom, 0px)));
+  height: min(680px, var(--panel-space) - 6px);
   min-height: 0;
-  transform-origin: top right;
-  z-index: 2;
 }
 #ward-chat-root .ward-chat__header { grid-template-columns: 40px minmax(0,1fr) 44px; }
 #ward-chat-embed .chat-inputs textarea { font-size: 16px; }
-body:has(dialog[open]) :is(.floating-whatsapp, #ward-chat-root),
+@media (max-width: 740px), (max-height: 580px) {
+  body > #ward-chat-root .ward-chat__panel {
+    --panel-space: calc(var(--ward-height, 100dvh) - 6px - env(safe-area-inset-bottom, 0px));
+  }
+  body > #ward-chat-root[data-open="true"] .ward-chat__launcher { visibility: hidden; }
+}
+@media (min-width: 1101px) {
+  .site.works-page .portfolio-filters { top: 82px; }
+}
+body .site > footer { padding-bottom: calc(var(--contact-size) + var(--contact-bottom) + 12px); }
+body:has(#ward-chat-root[data-open="true"]) > .floating-whatsapp,
+body[data-contact-overlap] > :is(.floating-whatsapp, #ward-chat-root[data-open="false"]),
+body:has(dialog[open], .site-nav.open, #project-brief-form :focus) > :is(.floating-whatsapp, #ward-chat-root[data-open="false"]),
 body:not([data-player-out-of-view]):has(.project-watch-stage, .showreel-player)
-  :is(.floating-whatsapp, #ward-chat-root[data-open="false"]) { visibility: hidden; pointer-events: none; }
-@media (min-width:1101px) and (max-width:1240px) {
-  body .site .site-header.unified-header { gap: 14px; padding-inline: 18px; }
-  body .site .site-header.unified-header .site-nav a { padding-inline: 9px; }
-}
-@media (max-width: 1100px) {
-  body .site .site-header.unified-header {
-    min-height: 68px;
-    height: auto;
-    padding: 11px max(9px,env(safe-area-inset-right)) 12px max(9px,env(safe-area-inset-left));
-    gap: 6px;
-  }
-  body .site .site-header.unified-header :is(.language-toggle,.mobile-menu-toggle) {
-    min-width: 44px;
-    height: 44px;
-    padding: 0;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 10px;
-  }
-  body .site .site-header.unified-header .language-toggle { width: 44px; }
-  body .site .site-header.unified-header .mobile-menu-toggle { width: 86px; }
-  body .site .site-header.unified-header .site-nav.open { padding: 8px; }
-  body .site .site-header.unified-header .site-nav a { border-radius: 8px; }
-  .site.works-page .portfolio-filters { top: 68px; }
-}
-@media (max-width: 430px) {
-  body .site .site-header.unified-header .header-tools { gap: 5px; }
-  body .site .site-header.unified-header .mobile-menu-toggle { width: 44px; font-size:0; gap: 0; }
-  body .site .site-header.unified-header .mobile-menu-toggle span { font-size: 20px; }
-  body .site .site-header.unified-header .brand {
-    font-size: 10px;
-    gap: 6px;
-    line-height: 1.2;
-    letter-spacing: .09em;
-  }
-  body .site .site-header.unified-header .brand-mark { width: 36px; height: 30px; }
-}
-@media (max-width: 370px) {
-  body .site .site-header.unified-header .brand span:last-child {
-    width: 43px;
-    white-space: normal;
-  }
-}
-@media (max-width: 319px) {
-  body .site .site-header.unified-header .brand span:last-child { display: none; }
-}
+  > :is(.floating-whatsapp, #ward-chat-root[data-open="false"]) { visibility: hidden; pointer-events: none; }
 
 /* Only the artwork contracts on scroll. Hit areas stay at least 44 × 44. */
 @media (prefers-reduced-motion: no-preference) {
