@@ -1,0 +1,44 @@
+/* A solid base works on touch devices without blurring the page on every scroll. */
+.site .site-header.unified-header,
+.site .site-header.unified-header:is(:hover,:focus-within) {
+  background: linear-gradient(116deg,#191919 0%,#0f1113 52%,#101011);
+  border-block-end: 1px solid #dec07c38;
+  box-shadow: inset 0 1px 0 #ffffff09, 0 3px 16px #0002;
+}
+.site .site-header.unified-header .site-nav.open {
+  background: linear-gradient(130deg,#1c1c1bfa,#0d0e11fc);
+  border: 1px solid #e6c57d50;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px #0008;
+  max-height: min(76vh, calc(100dvh - 88px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 901px) and (hover:hover) {
+  @supports (backdrop-filter: blur(10px)) {
+    .site .site-header.unified-header,
+    .site .site-header.unified-header:is(:hover,:focus-within) {
+      background: linear-gradient(110deg,#151718e6,#090b0edb);
+      backdrop-filter: blur(10px);
+    }
+  }
+}
+.site .site-header.unified-header :is(.language-toggle,.mobile-menu-toggle) {
+  border: 1px solid #e0bd7044;
+  border-radius: 9px;
+  color: #f8ecca;
+  background: linear-gradient(135deg,#fff1,#ffffff03);
+}
+.site :is(.solution-card,.digital-project-card,.process-card,.client-review-card,.service-card,.guide-card,.home-work-shortcuts a,.contact-card,.faq-list details) {
+  border-radius: 12px;
+  border-color: #ddbf7b38;
+}
+.site :is(.primary-button,.secondary-button,.featured-all,.solution-card > a) { border-radius: 9px; }
+@media (prefers-reduced-motion:no-preference) {
+  .site :is(.primary-button,.secondary-button,.home-work-shortcuts a,.language-toggle,.mobile-menu-toggle,.featured-all,.site-nav a,.contact-card,.grade-tabs button):active {
+    scale: .975;
+    transition: scale .1s ease;
+  }
+  .site .site-header.unified-header .site-nav.open { animation: menuIn .2s ease-out; }
+  @keyframes menuIn { from { opacity: .6; translate: 0 -5px; } }
+}
