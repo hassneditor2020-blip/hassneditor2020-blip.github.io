@@ -173,7 +173,7 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
         <div>{[["restaurant-events", "مطاعم وفعاليات", "Restaurants & events"], ["ads", "إعلانات المنتجات", "Product ads"], ["medical", "عيادات ومراكز طبية", "Dental & medical"], ["realestate", "عقارات", "Real estate"], ["industry", "شركات وصناعة", "Corporate & industrial"], ["ai", "ذكاء اصطناعي", "AI video"]].map(([id, ar, label]) => <Link key={id} prefetch={false} href={`${en ? "/en" : ""}/works#${id}`} onClick={() => track("home_portfolio_category", {category: id})}>{en ? label : ar}<ArrowIcon /></Link>)}</div>
       </nav>
       <ColorComparison language={initialLanguage} />
-      <KokabFodoolFeature language={initialLanguage} />
+      <KokabFodoolFeature language={initialLanguage} showService />
 
       <section className="trust-stats" aria-label={en ? "Work and client statistics" : "أرقام الأعمال وثقة العملاء"}>
         <div className="trust-stats-grid">

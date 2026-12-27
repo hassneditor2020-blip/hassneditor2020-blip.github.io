@@ -1092,3 +1092,104 @@ body:has(.home-page) .floating-whatsapp:focus-visible {
   .grade-frame { aspect-ratio: 1.28; }
   .grade-meta { margin-top: -8px; }
 }
+
+/* Keep the service and the example distinct, including in the single-column layout. */
+.home-page .cartoon-service {
+  display: grid;
+  grid-template-columns: clamp(128px,14vw,170px) minmax(0,1fr);
+  grid-template-areas: "cover offer" "cover example" "cover actions";
+  gap: 12px 26px;
+  border-color: #4a4230;
+  border-radius: 14px;
+  background: linear-gradient(125deg,#1d1b15,#101110 80%);
+}
+.cartoon-offer { grid-area: offer; }
+.cartoon-example { grid-area: example; }
+.home-page .cartoon-service .kokab-feature-image {
+  grid-area: cover;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  border-radius: 9px;
+  position: relative;
+}
+.cartoon-service .kokab-feature-image img { position: absolute; inset: 0; }
+.home-page .cartoon-offer h2 { font-size: clamp(23px,2.4vw,34px); line-height: 1.33; margin: 0 0 6px; text-wrap: balance; }
+.home-page .cartoon-example h3 { color: var(--accent); font-size: 20px; line-height: 1.3; margin: 0 0 4px; }
+.home-page .cartoon-service p { max-width: 72ch; font-size: 15px; line-height: 1.68; margin: 0; color: #d1cfc7; }
+.cartoon-actions { grid-area: actions; display: flex; align-items: center; gap: 24px; }
+.cartoon-actions a, .cartoon-example a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cartoon-actions a:not(.primary-button), .cartoon-example a { color: var(--accent); }
+.cartoon-actions a:hover:not(.primary-button), .cartoon-example a:hover { color: #fff; }
+.home-page :is(.digital-card-icon,.digital-card-caption,.digital-card-open) { display: none; }
+@media (min-width: 980px) {
+  .home-page .cartoon-service {
+    grid-template-columns: minmax(0,1.24fr) 124px minmax(0,.88fr);
+    grid-template-areas: "offer cover example" "actions cover example";
+    gap: 16px clamp(22px,3vw,46px);
+  }
+  .home-page .cartoon-service .kokab-feature-image { min-height: 208px; max-height: 260px; }
+}
+
+@media (max-width: 900px) {
+  .home-page .digital-projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .home-page .digital-projects-heading { gap: 5px; margin-bottom: 10px; }
+  .home-page .digital-projects-intro p { display: none; }
+  .home-page .digital-projects-intro > a { margin: 0; font-size: 13px; }
+  .home-page .digital-project-card { position: relative; background: linear-gradient(150deg,#1e1d18,#101112); }
+  .home-page .digital-project-preview,
+  .home-page .digital-project-copy > :is(small,p,.digital-project-tags),
+  .home-page .digital-project-copy > a span:first-child { display: none; }
+  .home-page .digital-project-copy { padding: 14px 8px 0; display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; }
+  .home-page .digital-card-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #30291c;
+    color: #edc977;
+    border: 1px solid #51422a;
+    border-radius: 12px;
+  }
+  .home-page .digital-project-copy h3 { margin: 7px 0 3px; font-size: clamp(16px,4.7vw,20px); line-height: 1.4; }
+  .home-page .digital-card-caption { display: block; font-size: 13px; line-height: 1.45; color: #c7c6be; padding-bottom: 10px; }
+  .home-page .digital-project-copy > a {
+    width: 100%;
+    margin: auto 0 0;
+    border-top: 1px solid #38352f;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 13px;
+    position: static;
+  }
+  .home-page .digital-project-copy > a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+  .home-page .digital-card-open { display: inline; }
+  .home-page .digital-project-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+@media (max-width: 700px) {
+  .home-page .cartoon-service {
+    grid-template-columns: clamp(78px,23vw,100px) minmax(0,1fr);
+    grid-template-areas: "offer offer" "cover example" "actions actions";
+    padding: 15px;
+    gap: 14px;
+    margin-inline: 14px;
+  }
+  .home-page .cartoon-offer h2 { font-size: 22px; }
+  .home-page .cartoon-offer p { font-size: 14px; }
+  .home-page .cartoon-example p { font-size: 13px; line-height: 1.58; }
+  .home-page .cartoon-example h3 { font-size: 18px; }
+  .home-page .cartoon-service .kokab-feature-image { height: min(100%,176px); min-height: 112px; }
+  .home-page .cartoon-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
+  .home-page .cartoon-service a:not(.kokab-feature-image) { font-size: 13px; padding: 0 3px; width: auto; min-height: 44px; }
+  .home-page .cartoon-service a svg { margin: 0; }
+  .home-page .cartoon-actions .primary-button { min-width: 0; border-radius: 9px; }
+}
