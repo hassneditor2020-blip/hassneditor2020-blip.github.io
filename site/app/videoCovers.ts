@@ -1,5 +1,15 @@
 // Original public video frames; optimized preview images, 5 November 2026.
 export const localVideoCovers: Record<string, { src: string; srcSet: string; originalSource?: string }> = {
+  "HrvE1BFNqFQ": {
+    src: "/video-covers/HrvE1BFNqFQ.svg",
+    srcSet: "/video-covers/HrvE1BFNqFQ.svg 202w",
+    originalSource: "https://i.ytimg.com/vi/HrvE1BFNqFQ/hqdefault.jpg"
+  },
+  "WA44fxup3ag": {
+    src: "/video-covers/WA44fxup3ag.svg",
+    srcSet: "/video-covers/WA44fxup3ag-small.svg 240w, /video-covers/WA44fxup3ag.svg 404w",
+    originalSource: "https://i.ytimg.com/vi/WA44fxup3ag/maxresdefault.jpg"
+  },
   "cpc5lK4WAgQ": {
     "src": "/video-covers/cpc5lK4WAgQ.webp",
     "srcSet": "/video-covers/cpc5lK4WAgQ-small.webp 240w, /video-covers/cpc5lK4WAgQ.webp 404w",

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import FloatingWhatsApp from "./FloatingWhatsApp";
+import WardChat from "./WardChat";
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -23,8 +25,18 @@ export default function SiteHeader({ language, alternatePath }: { language: "ar"
         menuButtonRef.current?.focus();
       }
     };
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !navigationRef.current?.contains(event.target)
+        && !menuButtonRef.current?.contains(event.target)) setOpen(false);
+    };
     document.addEventListener("keydown", dismiss);
-    return () => document.removeEventListener("keydown", dismiss);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", dismiss);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
   }, [open]);
   const links = [
     { href: home, label: en ? "Home" : "الرئيسية" },
@@ -45,6 +57,8 @@ export default function SiteHeader({ language, alternatePath }: { language: "ar"
       ) : <Link prefetch={false} key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => { setOpen(false); trackEvent("navigation_click", { destination: href, page_path: pathname }); }}>{label}</Link>)}
     </nav>
     <div className="header-tools">
+      <FloatingWhatsApp language={language} />
+      <WardChat />
       <a className="language-toggle" href={alternatePath} hrefLang={en ? "ar" : "en"} aria-label={en ? "Switch to Arabic" : "التبديل إلى الإنجليزية"} onClick={() => trackEvent("language_switch", { language: en ? "ar" : "en", page_path: pathname })}>{en ? "عربي" : "EN"}</a>
       <button ref={menuButtonRef} className="mobile-menu-toggle" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open ? (en ? "Close menu" : "إغلاق القائمة") : (en ? "Open menu" : "فتح القائمة")} onClick={() => setOpen(!open)}><span aria-hidden="true">{open ? "×" : "☰"}</span>{en ? "Menu" : "القائمة"}</button>
     </div>

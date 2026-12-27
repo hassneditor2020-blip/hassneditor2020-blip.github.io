@@ -3,13 +3,13 @@ import SiteHeader from "../../SiteHeader";
 
 import { trackEvent } from "../../analyticsEvents";
 import { featuredReels } from "../../featuredReels";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import PrivacySettingsButton from "../../PrivacySettingsButton";
 import { projectByVideoId, projectPath } from "../../projectData";
 import { videoCoverSource, videoThumbnailSrcSet } from "../../videoThumbnails";
-import { useVideoViewer } from "../../VideoViewer";
-import { ArrowIcon, PlayIcon } from "../../PortfolioIcons";
+import { useVideoViewer, type ViewerVideo } from "../../VideoViewer";
+import { ArrowIcon, PlayIcon, SocialProfileIcon } from "../../PortfolioIcons";
 import { kokabFodoolProjects } from "../../kokabFodoolData";
 import KokabFodoolFeature from "../../KokabFodoolFeature";
 
@@ -194,19 +194,35 @@ function track(event: string, details: Record<string, string> = {}) {
   trackEvent(event, details);
 }
 
-function VideoCard({ video, index, en, category, categoryLabel, serviceSlug, serviceLabel }: { video: PortfolioVideo; index: number; en: boolean; category: string; categoryLabel: string; serviceSlug: string; serviceLabel: string }) {
+function viewerEntry(video: PortfolioVideo, language: "ar" | "en"): ViewerVideo {
+  const project = projectByVideoId(video.id);
+  return {
+    videoId: video.id,
+    title: language === "en" ? video.titleEn : video.titleAr,
+    language,
+    format: project?.videoFormat || "portrait",
+    projectHref: project ? projectPath(project, language) : undefined,
+  };
+}
+
+function VideoCard({ video, queue, en, category, categoryLabel, serviceSlug }: {
+  video: PortfolioVideo; queue: ViewerVideo[]; en: boolean; category: string;
+  categoryLabel: string; serviceSlug: string;
+}) {
   const { openVideo } = useVideoViewer();
   const [coverFailed, setCoverFailed] = useState(false);
   const title = en ? video.titleEn : video.titleAr;
   const description = en ? video.descEn : video.descAr;
   const project = projectByVideoId(video.id);
   const resolvedService = project?.serviceSlug || serviceSlug;
+  const serviceHref = `${en ? "/en" : ""}/services/${resolvedService}`;
+  const serviceClick = () => track("portfolio_service_open", { category, service: resolvedService });
   const projectHref = project ? projectPath(project, en ? "en" : "ar") : undefined;
   const thumbnail = videoCoverSource(video.id, video.thumbnailUrl);
   return <article className="work-card" data-contact-service={resolvedService} data-contact-project={project?.slug} data-video-id={video.id}>
     <div className={`video-shell${project?.videoFormat === "landscape" ? " video-shell-landscape" : ""}`}>
-      <button className={`youtube-poster ${project?.thumbnailFit === "contain" ? "poster-contain" : ""}`} type="button" onClick={() => {
-        openVideo({ videoId: video.id, title, language: en ? "en" : "ar", format: project?.videoFormat || "portrait", projectHref });
+      <button className={`youtube-poster ${project?.thumbnailFit === "contain" || video.id === "HrvE1BFNqFQ" || video.id === "WA44fxup3ag" ? "poster-contain" : ""}`} type="button" onClick={event => {
+        openVideo(viewerEntry(video, en ? "en" : "ar"), queue, event.currentTarget);
         track("portfolio_video_play", { video_id: video.id, category });
       }} aria-label={`${en ? "Play" : "تشغيل"} ${title}`}>
         {coverFailed ? <span className="poster-unavailable"><strong>{title}</strong><small>{en ? "Play video" : "شغّل الفيديو"}</small></span> : <img className="poster-main" src={thumbnail} srcSet={videoThumbnailSrcSet(video.id, video.thumbnailUrl)} sizes="(max-width: 600px) calc(50vw - 25px), (max-width: 1000px) 44vw, 360px" alt={en ? (project?.thumbnailAltEn || title) : (project?.thumbnailAltAr || title)} width="720" height="1280" loading="lazy" decoding="async" onError={(event) => { if (event.currentTarget.src.endsWith('/hqdefault.jpg')) setCoverFailed(true); else { event.currentTarget.srcset = ''; event.currentTarget.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`; } }} />}
@@ -214,12 +230,22 @@ function VideoCard({ video, index, en, category, categoryLabel, serviceSlug, ser
         {project?.durationSeconds && <span className="work-duration" dir="ltr">{Math.floor(project.durationSeconds / 60)}:{String(project.durationSeconds % 60).padStart(2, "0")}</span>}
       </button>
     </div>
-    <div className="work-info"><div><small>{categoryLabel}</small><h3>{title}</h3><p>{description}</p><div className="work-actions">
-      <button className="work-play-link" type="button" onClick={() => { openVideo({ videoId: video.id, title, language: en ? "en" : "ar", format: project?.videoFormat || "portrait", projectHref }); track("portfolio_video_play", { video_id: video.id, category }); }}><PlayIcon />{en ? "Watch video" : "شاهد الفيديو"}</button>
-      {projectHref && <Link prefetch={false} href={projectHref} aria-label={`${en ? "Project details" : "تفاصيل المشروع"} — ${title}`}>{en ? "Project details" : "تفاصيل المشروع"}<ArrowIcon /></Link>}
-      <a href={project?.videoFormat === "landscape" ? `https://www.youtube.com/watch?v=${video.id}` : `https://www.youtube.com/shorts/${video.id}`} target="_blank" rel="noreferrer" onClick={() => track("portfolio_youtube_open", { video_id: video.id, category })}>YouTube<ArrowIcon /></a>
-      <Link prefetch={false} className="work-service-link" href={`${en ? "/en" : ""}/services/${resolvedService}`} onClick={() => track("portfolio_service_open", { category, service: resolvedService })}>{en ? "Service" : "الخدمة"}<ArrowIcon /></Link>
-    </div></div></div>
+    <div className="work-info"><div>
+      {projectHref
+        ? <Link prefetch={false} className="work-specialty" href={serviceHref} onClick={serviceClick}
+            aria-label={en ? `Explore service for ${title}` : `استكشف خدمة ${title}`}>{categoryLabel}<ArrowIcon /></Link>
+        : <small>{categoryLabel}</small>}
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div className="work-actions">
+        {projectHref
+          ? <Link prefetch={false} href={projectHref} aria-label={`${en ? "Project details" : "تفاصيل المشروع"} — ${title}`}>{en ? "Details" : "التفاصيل"}<ArrowIcon /></Link>
+          : <Link prefetch={false} href={serviceHref} onClick={serviceClick}>{en ? "Service" : "الخدمة"}<ArrowIcon /></Link>}
+        <a href={project?.videoFormat === "landscape" ? `https://www.youtube.com/watch?v=${video.id}` : `https://www.youtube.com/shorts/${video.id}`} target="_blank" rel="noreferrer"
+          aria-label={en ? `Watch ${title} on YouTube` : `مشاهدة ${title} على YouTube`}
+          onClick={() => track("portfolio_youtube_open", { video_id: video.id, category })}><SocialProfileIcon name="YouTube" /></a>
+      </div>
+    </div></div>
   </article>;
 }
 
@@ -228,6 +254,8 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
   const [filter, setFilter] = useState("selected");
   const en = lang === "en";
   const [visibleCount, setVisibleCount] = useState(8);
+  const rail = useRef<HTMLDivElement>(null);
+  const [railEdge, setRailEdge] = useState<"none" | "forward" | "back">("none");
   const scrollToWork = () => requestAnimationFrame(() => {
     const hero = document.querySelector('.works-hero');
     const header = document.querySelector('.site-header');
@@ -248,6 +276,28 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
     return () => window.removeEventListener('hashchange', showLinkedCategory);
   }, []);
 
+  useEffect(() => {
+    const row = rail.current;
+    if (!row) return;
+    const update = () => {
+      const overflow = row.scrollWidth - row.clientWidth;
+      setRailEdge(overflow < 2 ? "none" : Math.abs(row.scrollLeft) >= overflow - 2 ? "back" : "forward");
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    row.addEventListener("scroll", update, { passive: true });
+    return () => { observer.disconnect(); row.removeEventListener("scroll", update); };
+  }, []);
+
+  useEffect(() => {
+    const row = rail.current;
+    const active = row?.querySelector("button.active");
+    if (!row || !active) return;
+    const bounds = row.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    row.scrollBy({ left: item.left + item.width / 2 - bounds.left - bounds.width / 2 });
+  }, [filter]);
+
   const filters = [
     { id: "selected", ar: "مختارات", en: "Selected" },
     { id: "all", ar: "الكل", en: "All" },
@@ -267,6 +317,8 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
   const allVideos = orderedPlaylists.flatMap((list) => list.videos.map((video) => ({ video, list })));
   const selectedIds = ["nAamGmPPysI", "ytTdnO9NSqU", "vv0wjZ2EU3c", "fEfr2kHqQ8o", "YT-rI9n1qRw", "mwaa4vDENBI", "eD2G0v9IdJc", "WKUJDv4LZMs"];
   const selection = [...selectedIds.flatMap(id => { const entry = allVideos.find(item => item.video.id === id); return entry ? [entry] : []; }), ...allVideos.filter(item => !selectedIds.includes(item.video.id))];
+  const queue = (filter === "selected" ? selection.slice(0, visibleCount).map(item => item.video) : visiblePlaylists.flatMap(list => list.videos))
+    .map(video => viewerEntry(video, lang));
   const chooseFilter = (category: string) => {
     setFilter(category); setVisibleCount(8);
     const url = new URL(window.location.href);
@@ -335,13 +387,23 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
       </section>
 
       <section className="portfolio-filters" id="portfolio-start" aria-label={en ? "Filter work" : "تصفية الأعمال"}>
-        {filters.map((item) => <button key={item.id} aria-pressed={filter === item.id} className={filter === item.id ? "active" : ""} onClick={() => chooseFilter(item.id)}>{en ? item.en : item.ar}<small>{item.id === "selected" ? "8" : item.id === "all" ? allVideos.length : allVideos.filter(entry => entry.list.category === item.id || (item.id === "ai" && entry.list.category === "education-ai")).length}</small></button>)}
+        <div className="filter-rail" ref={rail}>
+          {filters.map((item) => <button key={item.id} aria-pressed={filter === item.id} className={filter === item.id ? "active" : ""} onClick={() => chooseFilter(item.id)}>{en ? item.en : item.ar}<small>{item.id === "selected" ? "8" : item.id === "all" ? allVideos.length : allVideos.filter(entry => entry.list.category === item.id || (item.id === "ai" && entry.list.category === "education-ai")).length}</small></button>)}
+        </div>
+        {railEdge !== "none" && <button type="button" className="filter-advance"
+          aria-label={railEdge === "back" ? (en ? "First categories" : "أول التصنيفات") : (en ? "More categories" : "المزيد من التصنيفات")}
+          onClick={() => {
+            const row = rail.current;
+            if (!row) return;
+            if (railEdge === "back") row.scrollTo({ left: 0 });
+            else row.scrollBy({ left: (en ? 1 : -1) * row.clientWidth * .72 });
+          }}>{railEdge === "back" ? "‹" : "›"}</button>}
       </section>
 
       {filter === "selected" && <section className="portfolio-selection" aria-label={en ? "Selected portfolio videos" : "فيديوهات مختارة من أعمالي"}>
         <p className="portfolio-count" role="status" aria-live="polite">{en ? `Showing ${Math.min(visibleCount, selection.length)} of ${allVideos.length} projects` : `عرض ${Math.min(visibleCount, selection.length)} من ${allVideos.length} عملًا`}</p>
-        <div className="portfolio-grid">{selection.slice(0, visibleCount).map(({ video, list }, index) => <VideoCard key={video.id} video={video} index={index} en={en} category={list.category} categoryLabel={en ? list.en : list.ar} serviceSlug={list.serviceSlug} serviceLabel={en ? list.serviceEn : list.serviceAr} />)}</div>
-        {visibleCount < selection.length && <button className="portfolio-load-more secondary-button" type="button" onClick={() => setVisibleCount(count => Math.min(count + 8, selection.length))}>{en ? "Show more work" : "عرض المزيد من الأعمال"}<span>+8</span></button>}
+        <div className="portfolio-grid">{selection.slice(0, visibleCount).map(({ video, list }) => <VideoCard key={video.id} video={video} queue={queue} en={en} category={list.category} categoryLabel={filters.find(item => item.id === list.category)?.[lang] ?? list[lang]} serviceSlug={list.serviceSlug} />)}</div>
+        {visibleCount < selection.length && <button className="portfolio-load-more secondary-button" type="button" onClick={() => setVisibleCount(count => Math.min(count + 8, selection.length))}>{en ? "Show more work" : "عرض المزيد من الأعمال"}<span dir="ltr">+{Math.min(8, selection.length - visibleCount)}</span></button>}
       </section>}
       {filter === "selected" && <section className="portfolio-stories" aria-labelledby="portfolio-stories-title">
         <h2 id="portfolio-stories-title">{en ? "Behind three projects" : "كيف نُفّذت هذه الأعمال؟"}</h2>
@@ -354,16 +416,16 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
         })}</div>
       </section>}
       <details className="portfolio-archive" open={filter !== "selected"}>
-        <summary onClick={(event) => { event.preventDefault(); chooseFilter(filter === "selected" ? "all" : "selected"); }}>{en ? "Explore all work by specialty" : "استكشف جميع الأعمال حسب التخصص"}<span>{allVideos.length}</span></summary>
+        <summary onClick={(event) => { event.preventDefault(); chooseFilter(filter === "selected" ? "all" : "selected"); }}>{filter === "selected" ? (en ? "Explore all work by specialty" : "استكشف جميع الأعمال حسب التخصص") : (en ? "Back to selected work" : "العودة إلى المختارات")}<span>{filter === "selected" ? allVideos.length : selectedIds.length}</span></summary>
 
       <section className="playlists-section">
         {visiblePlaylists.map((list, n) => (
           <section className="playlist-block" id={list.category} key={list.category}>
-            <div className="playlist-heading">
+            <div className="playlist-heading" key={filter}>
               <div className="playlist-title"><span>{String(n + 1).padStart(2, "0")}</span><div><p>{list.en}</p><h2>{en ? list.en : list.ar}</h2><small>{en ? list.descEn : list.descAr}</small></div></div>
               {list.id && <a className="playlist-button" href={`https://www.youtube.com/playlist?list=${list.id}`} target="_blank" rel="noreferrer" onClick={() => track("youtube_playlist_open", { category: list.category })}>{en ? "View full playlist" : "مشاهدة القائمة كاملة"} <ArrowIcon /></a>}
             </div>
-            <div className="portfolio-grid">{list.videos.map((video, index) => <VideoCard key={video.id} video={video} index={index} en={en} category={list.category} categoryLabel={en ? list.en : list.ar} serviceSlug={list.serviceSlug} serviceLabel={en ? list.serviceEn : list.serviceAr} />)}</div>
+            <div className="portfolio-grid">{list.videos.map((video) => <VideoCard key={video.id} video={video} queue={queue} en={en} category={list.category} categoryLabel={filters.find(item => item.id === list.category)?.[lang] ?? list[lang]} serviceSlug={list.serviceSlug} />)}</div>
             <div className="playlist-conversion"><div><small>{en ? "NEED SOMETHING SIMILAR?" : "تحتاج إلى فيديو مشابه؟"}</small><strong>{en ? `Start a ${list.en.toLowerCase()} project` : `ابدأ مشروعًا في ${list.ar}`}</strong></div><a href={`https://wa.me/971505918238?text=${encodeURIComponent(en ? `Hello Hassn, I viewed your ${list.en} work and would like to discuss a similar project.` : `مرحبًا حسن، شاهدت أعمال ${list.ar} وأرغب في مناقشة مشروع مشابه.`)}`} target="_blank" rel="noreferrer" onClick={() => track("portfolio_category_lead", { category: list.category })}>{en ? "Request this service" : "اطلب هذه الخدمة"} <ArrowIcon /></a></div>
           </section>
         ))}

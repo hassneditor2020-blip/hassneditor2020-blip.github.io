@@ -78,6 +78,11 @@ for (const path of ["", "/works", "/contact", "/videographer-dubai", "/videograp
   for (const prefix of ["", "/en"]) routeModifiedDates[`${prefix}${path}`] = new Date("2026-12-25T00:00:00Z");
 }
 
+// The showcase and portfolio changed. Media dates belong to the actual videos.
+for (const route of ["", "/en", "/works", "/en/works"]) {
+  routeModifiedDates[route] = new Date("2026-12-27T00:00:00Z");
+}
+
 function bilingualAlternates(arabicPath: string, englishPath: string) {
   return {
     languages: {

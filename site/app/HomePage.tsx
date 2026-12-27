@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowIcon, FullscreenIcon, PlayIcon, SocialProfileIcon } from "./PortfolioIcons";
 import SiteHeader from "./SiteHeader";
+import ColorComparison from "./ColorComparison";
 import FeaturedReels from "./FeaturedReels";
 import KokabFodoolFeature from "./KokabFodoolFeature";
 import DigitalProjects from "./DigitalProjects";
@@ -59,9 +60,9 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
     : "مرحبًا حسن، أرغب في إرسال تقييمي لتجربة العمل معك.%0A%0Aالاسم:%0Aالجهة / الصفة:%0Aالتقييم من 5:%0Aنص التقييم:%0Aهل أوافق على نشر التقييم في الموقع؟ نعم / لا";
   const reviewRequestUrl = `https://wa.me/971505918238?text=${reviewRequestMessage}`;
 
-  const openVideoFullscreen = () => {
+  const openVideoFullscreen = (trigger: HTMLElement) => {
     track("showreel_play");
-    openVideo({ source: "/hassn-editor-showreel.mp4", poster: "/hassn-editor-showreel-cover.webp", title: en ? "HASSN EDITOR Introduction Showreel" : "الفيديو التعريفي لحسن إيديتور", language: initialLanguage, format: "landscape", projectHref: en ? "/en/showreel" : "/showreel" });
+    openVideo({ source: "/hassn-editor-showreel.mp4", poster: "/hassn-editor-showreel-cover.webp", title: en ? "HASSN EDITOR Introduction Showreel" : "الفيديو التعريفي لحسن إيديتور", language: initialLanguage, format: "landscape", projectHref: en ? "/en/showreel" : "/showreel" }, undefined, trigger);
   };
 
   const links = [
@@ -126,24 +127,8 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
       <section className="hero" id="top">
         <div className="hero-copy">
           <p className="eyebrow">HASSN EDITOR · SINCE 2020</p>
-          <p className="hero-kicker" aria-hidden="true">VISUAL STORIES <span> / </span> UAE &amp; BEYOND</p>
-          <h1 className="hero-title">{en ? <>Videography &amp; Reels<br /><em>Professional video editing</em></> : <><span className="hero-title-lead">تصوير فيديو وريلز</span>{" "}<em className="hero-title-accent">ومونتاج احترافي</em></>}</h1>
-          <p className="intro" id="about">
-            {en
-              ? <>I’m <Link prefetch={false} href="/en/about-hassn-editor" aria-label="View Hassn Hassn’s CV">Hassn Hassn</Link>. I create brand videos and Reels through filming, editing, motion graphics and AI production.</>
-              : <>أنا <Link prefetch={false} href="/about-hassn-editor" aria-label="السيرة الذاتية لحسن حسن">حسن حسن</Link>، أصنع للعلامات التجارية فيديوهات وريلز تجمع التصوير والمونتاج والموشن غرافيك والذكاء الاصطناعي.</>}
-          </p>
-          <div className="hero-actions">
-            <a className="primary-button" href="#selected-work" onClick={() => track("hero_view_work")}>{en ? "View my work" : "شاهد أعمالي"}<ArrowIcon down /></a>
-            <a className="secondary-button" href="#project-brief" onClick={() => track("hero_start_project")}>{en ? "Start a project" : "ابدأ مشروعك"}<ArrowIcon /></a>
-          </div>
-          <a className="hero-quote-link" data-contact-placement="hero_quote" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("hero_whatsapp_open")}>{en ? "Get a custom quote on WhatsApp" : "اطلب عرض سعر عبر واتساب"} <ArrowIcon /></a>
-          <p className="hero-service-note">
-            <span>{en ? "Filming: Ajman · Sharjah · Dubai, by appointment." : "تصوير: عجمان · الشارقة · دبي بموعد مسبق."}</span>
-            <span>{en ? "Editing, motion graphics & AI video: available remotely." : "مونتاج وموشن وفيديو بالذكاء الاصطناعي عن بُعد."}</span>
-          </p>
+          <h1 className="hero-title">{en ? <><span className="hero-title-lead">Videography &amp; Reels</span>{" "}<em className="hero-title-accent">Professional video editing</em></> : <><span className="hero-title-lead">تصوير فيديو وريلز</span>{" "}<em className="hero-title-accent">ومونتاج احترافي</em></>}</h1>
         </div>
-
         <div className="reel" aria-label={en ? "Hassn Editor showreel" : "الفيديو التعريفي لحسن إيديتور"}>
           <div className="reel-top"><span>REC</span><span>SHOWREEL / 2026</span></div>
           <div className="logo-frame hero-video-frame">
@@ -151,20 +136,34 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
             <a className="hero-video-play" href={en ? "/en/showreel" : "/showreel"} onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
-              openVideoFullscreen();
+              openVideoFullscreen(event.currentTarget);
             }} aria-label={en ? "Play the 20-second showreel" : "شاهد الفيديو التعريفي في 20 ثانية"}>
               <span className="hero-video-brand" aria-hidden="true"><img src="/hassn-logo-medium.webp" alt="" width="240" height="144" /></span>
               <span className="play-symbol" aria-hidden="true"><PlayIcon /></span>
-              <strong>{en ? "Watch the introduction video" : "شاهد الفيديو التعريفي"}</strong>
-              <small className="hero-video-duration">SHOWREEL · 00:20</small>
+              <strong>{en ? "Play showreel" : "شاهد الفيديو التعريفي"}</strong>
+              <small className="hero-video-duration">00:20</small>
             </a>
           </div>
           <div className="hero-video-links">
-            <button className="video-fullscreen-button" type="button" onClick={openVideoFullscreen} aria-label={en ? "Open video viewer" : "افتح عارض الفيديو"}>
+            <button className="video-fullscreen-button" type="button" onClick={(event) => openVideoFullscreen(event.currentTarget)} aria-label={en ? "Open video viewer" : "افتح عارض الفيديو"}>
               <span aria-hidden="true"><FullscreenIcon /></span>{en ? "Video viewer" : "عارض الفيديو"}
             </button>
-            <Link prefetch={false} className="showreel-detail-link" href={en ? "/en/showreel" : "/showreel"} aria-label={en ? "Open the introduction video page" : "فتح صفحة الفيديو التعريفي"} onClick={() => track("showreel_page_open")}>{en ? "Watch the showreel" : "صفحة الفيديو التعريفي"}<ArrowIcon /></Link>
+            <Link prefetch={false} className="showreel-detail-link" href={en ? "/en/showreel" : "/showreel"} aria-label={en ? "Open the introduction video page" : "فتح صفحة الفيديو التعريفي"} onClick={() => track("showreel_page_open")}>{en ? "Video page" : "صفحة الفيديو"}<ArrowIcon /></Link>
           </div>
+        </div>
+        <div className="hero-follow">
+          <div className="hero-actions">
+            <a className="primary-button" href="#selected-work" onClick={() => track("hero_view_work")}>{en ? "View my work" : "شاهد أعمالي"}<ArrowIcon down /></a>
+            <a className="secondary-button quote-action" aria-label={en ? "Get a quote on WhatsApp" : "اطلب عرض سعر عبر واتساب"} data-contact-placement="hero_quote" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("hero_whatsapp_open")}>
+              <ContactIcon name="whatsapp" />{en ? "Get a quote" : "اطلب عرض سعر"}
+            </a>
+          </div>
+          <p className="intro" id="about">
+            {en
+              ? <>I’m <Link prefetch={false} href="/en/about-hassn-editor">Hassn Hassn</Link>. I film in Ajman, Sharjah and Dubai by appointment. I also edit video and create motion graphics and AI videos remotely.</>
+              : <>أنا <Link prefetch={false} href="/about-hassn-editor">حسن حسن</Link>، أصوّر في عجمان والشارقة ودبي بموعد مسبق، وأقدّم المونتاج والموشن غرافيك وفيديوهات الذكاء الاصطناعي عن بُعد.</>}
+          </p>
+          <a className="brief-jump" href="#project-brief" onClick={() => track("hero_start_project")}>{en ? "Send a project brief" : "أرسل تفاصيل مشروعك"}<ArrowIcon down /></a>
         </div>
       </section>
 
@@ -173,6 +172,7 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
         <h2>{en ? "Find work relevant to your business" : "شاهد أعمالًا تناسب نشاطك"}</h2>
         <div>{[["restaurant-events", "مطاعم وفعاليات", "Restaurants & events"], ["ads", "إعلانات المنتجات", "Product ads"], ["medical", "عيادات ومراكز طبية", "Dental & medical"], ["realestate", "عقارات", "Real estate"], ["industry", "شركات وصناعة", "Corporate & industrial"], ["ai", "ذكاء اصطناعي", "AI video"]].map(([id, ar, label]) => <Link key={id} prefetch={false} href={`${en ? "/en" : ""}/works#${id}`} onClick={() => track("home_portfolio_category", {category: id})}>{en ? label : ar}<ArrowIcon /></Link>)}</div>
       </nav>
+      <ColorComparison language={initialLanguage} />
       <KokabFodoolFeature language={initialLanguage} />
 
       <section className="trust-stats" aria-label={en ? "Work and client statistics" : "أرقام الأعمال وثقة العملاء"}>
