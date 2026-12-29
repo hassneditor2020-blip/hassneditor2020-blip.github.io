@@ -15,6 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!project || projectRouteBase(project) !== "works") return {};
   const canonicalUrl = `https://hassneditor.com/works/${project.slug}`;
   const englishUrl = `https://hassneditor.com/en/works/${project.slug}`;
+  const imageSize = project.thumbnailUrl?.endsWith("/maxresdefault.jpg")
+    ? { width: 1280, height: 720 }
+    : project.thumbnailFit === "contain" ? { width: 1600, height: 900 } : { width: 480, height: 360 };
   return {
     title: project.metaTitleAr || project.titleAr,
     description: project.metaDescriptionAr || project.summaryAr,
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${project.titleAr} | HASSN EDITOR`,
       description: project.metaDescriptionAr || project.summaryAr,
       url: canonicalUrl,
-      images: [{ url: project.thumbnailUrl || `https://i.ytimg.com/vi/${project.videoId}/hqdefault.jpg`, width: project.thumbnailFit === "contain" ? 1600 : 480, height: project.thumbnailFit === "contain" ? 900 : 360, alt: project.thumbnailAltAr || project.titleAr }],
+      images: [{ url: project.thumbnailUrl || `https://i.ytimg.com/vi/${project.videoId}/hqdefault.jpg`, ...imageSize, alt: project.thumbnailAltAr || project.titleAr }],
       type: "video.other",
     },
     twitter: {
