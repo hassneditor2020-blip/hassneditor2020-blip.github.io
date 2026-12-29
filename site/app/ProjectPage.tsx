@@ -97,7 +97,7 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
     inLanguage: en ? "en" : "ar",
     breadcrumb: { "@id": breadcrumbId },
     isPartOf: { "@id": "https://hassneditor.com/#website" },
-    dateModified: watchPageModified,
+    dateModified: project.lastModified && project.lastModified > watchPageModified ? project.lastModified : watchPageModified,
     author: { "@id": "https://hassneditor.com/#hassn-editor" },
     mainEntity: { "@id": videoId },
     potentialAction: { "@type": "WatchAction", target: canonicalUrl },
@@ -172,6 +172,7 @@ export default function ProjectPage({ project, language }: { project: PortfolioP
         <div className="project-watch-caption">
           <header className="project-heading"><h1 id="video-title">{title}</h1></header>
           <div className="project-copy">
+            {project.collectionSlug === "motion-graphics" && <p className="kokab-project-context"><Link prefetch={false} href={`${base}/works#motion-graphics`}>{en ? "Explore Motion Graphics" : "استكشف عالم الموشن جرافيك"} <ArrowIcon /></Link></p>}
             {project.collectionSlug === "kokab-fodool" && <p className="kokab-project-context"><Link prefetch={false} href={`${base}/kokab-fodool`}>{en ? "Part of Kokab Fodool · Explore all four series" : "ضمن كوكب فضول · استكشف السلاسل الأربع"} <ArrowIcon /></Link></p>}
             <section className="project-video-summary" aria-labelledby="project-video-summary-title">
               <h2 id="project-video-summary-title">{en ? "Video summary" : "ملخص الفيديو"}</h2>
