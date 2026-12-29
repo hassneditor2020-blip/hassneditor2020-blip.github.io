@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowIcon, PlayIcon } from "./PortfolioIcons";
 
 import { trackEvent } from "./analyticsEvents";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { featuredReels } from "./featuredReels";
 import { projectByVideoId, projectPath } from "./projectData";
 import { videoCoverSource, videoThumbnailSrcSet } from "./videoThumbnails";
@@ -15,7 +15,6 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
   const { openVideo } = useVideoViewer();
   const [missingCovers, setMissingCovers] = useState<Record<string, boolean>>({});
   const [activeIndex, setActiveIndex] = useState(0);
-  const timeline = useRef<HTMLDivElement>(null);
   const playlist = featuredReels.flatMap((reel) => {
     const project = projectByVideoId(reel.videoId);
     return project ? [{ videoId: reel.videoId, title: en ? reel.titleEn : reel.titleAr,
@@ -29,8 +28,6 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
       const cards = container.children;
       const maxScroll = container.scrollWidth - container.clientWidth;
       const distance = Math.abs(container.scrollLeft);
-      const progress = maxScroll > 0 ? Math.min(1, distance / maxScroll) : 0;
-      timeline.current?.style.setProperty("--playhead", String(progress));
       if (distance <= 2 || maxScroll <= 2) {
         setActiveIndex(0);
         return;
@@ -79,14 +76,16 @@ export default function FeaturedReels({ language }: { language: "ar" | "en" }) {
     if (image.src.endsWith("/hqdefault.jpg")) setMissingCovers((covers) => ({ ...covers, [videoId]: true }));
     else { image.srcset = ""; image.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`; }
   };
-  return <section className="featured-reels" id="selected-work" aria-labelledby="selected-work-title">
+  return <section className="featured-reels" id="selected-work" aria-labelledby="selected-work-title"
+    style={{ "--reel-count": featuredReels.length } as CSSProperties}>
     <div className="featured-heading">
       <div><p className="eyebrow">SELECTED WORK / 01—{String(featuredReels.length).padStart(2, "0")}</p><h2 id="selected-work-title">{en ? "Selected work" : "أعمال مختارة"}</h2></div>
       <Link prefetch={false} className="featured-all" href={en ? "/en/works" : "/works"}>{en ? "All work" : "كل الأعمال"}<ArrowIcon /></Link>
     </div>
     <p className="featured-intro">{en ? "Filming, editing and motion graphics from real projects." : "تصوير ومونتاج وموشن غرافيك من أعمالي."}</p>
     <div className="featured-reel-controls">
-      <div className="reel-timeline" ref={timeline} role="group" aria-label={en ? "Project timeline" : "الخط الزمني للأعمال"}>
+      <div className="reel-timeline" role="group" aria-label={en ? "Project timeline" : "الخط الزمني للأعمال"}
+        style={{ "--active-reel": activeIndex } as CSSProperties}>
         {featuredReels.map((reel, index) => (
           <button type="button" key={reel.videoId} aria-label={en ? `Show ${reel.titleEn}` : `اعرض ${reel.titleAr}`}
             aria-current={index === activeIndex ? "true" : undefined}
