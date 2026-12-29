@@ -170,7 +170,7 @@ export function HomePage({ initialLanguage = "ar" }: { initialLanguage?: "ar" | 
       <FeaturedReels language={initialLanguage} />
       <nav className="home-work-shortcuts" aria-label={en ? "Browse projects by specialty" : "تصفح الأعمال حسب التخصص"}>
         <h2>{en ? "Find work relevant to your business" : "شاهد أعمالًا تناسب نشاطك"}</h2>
-        <div>{[["restaurant-events", "مطاعم وفعاليات", "Restaurants & events"], ["ads", "إعلانات المنتجات", "Product ads"], ["medical", "عيادات ومراكز طبية", "Dental & medical"], ["realestate", "عقارات", "Real estate"], ["industry", "شركات وصناعة", "Corporate & industrial"], ["ai", "ذكاء اصطناعي", "AI video"]].map(([id, ar, label]) => <Link key={id} prefetch={false} href={`${en ? "/en" : ""}/works#${id}`} onClick={() => track("home_portfolio_category", {category: id})}>{en ? label : ar}<ArrowIcon /></Link>)}</div>
+        <div>{[["restaurant-events", "مطاعم وفعاليات", "Restaurants & events"], ["ads", "إعلانات المنتجات", "Product ads"], ["medical", "عيادات ومراكز طبية", "Dental & medical"], ["realestate", "عقارات", "Real estate"], ["industry", "شركات وصناعة", "Corporate & industrial"], ["ai", "ذكاء اصطناعي", "AI video"], ["motion-graphics", "عالم الموشن جرافيك", "Motion Graphics"]].map(([id, ar, label]) => <Link key={id} prefetch={false} href={`${en ? "/en" : ""}/works#${id}`} onClick={() => track("home_portfolio_category", {category: id})}>{en ? label : ar}<ArrowIcon /></Link>)}</div>
       </nav>
       <ColorComparison language={initialLanguage} />
       <KokabFodoolFeature language={initialLanguage} showService />

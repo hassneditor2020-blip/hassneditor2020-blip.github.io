@@ -1,5 +1,10 @@
 // Original public video frames; optimized preview images, 5 November 2026.
 export const localVideoCovers: Record<string, { src: string; srcSet: string; originalSource?: string }> = {
+  "edQfrC3EvTA": {
+    src: "/video-covers/edQfrC3EvTA.svg",
+    srcSet: "/video-covers/edQfrC3EvTA.svg 404w",
+    originalSource: "https://i.ytimg.com/vi/edQfrC3EvTA/maxresdefault.jpg"
+  },
   "HrvE1BFNqFQ": {
     src: "/video-covers/HrvE1BFNqFQ.svg",
     srcSet: "/video-covers/HrvE1BFNqFQ.svg 202w",

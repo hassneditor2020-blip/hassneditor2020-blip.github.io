@@ -23,6 +23,28 @@ type PortfolioVideo = {
   descEn: string;
 };
 
+const motionPlaylist = {
+  category: "motion-graphics",
+  id: "PLFfGTnVnaehw",
+  ar: "عالم الموشن جرافيك",
+  en: "Motion Graphics",
+  descAr: "من تحريك واجهات التطبيقات والشعارات إلى شرح الأفكار بالخرائط والرسوم المتحركة.",
+  descEn: "App interfaces, animated logos and visual explainers using maps and illustrations.",
+  serviceSlug: "motion-graphics",
+  serviceAr: "خدمة الموشن جرافيك",
+  serviceEn: "Motion graphics service",
+  videos: [
+    {
+      id: "edQfrC3EvTA",
+      titleAr: "تطبيق متجر سوريا",
+      titleEn: "Syria Store app",
+      label: "MOTION GRAPHICS",
+      descAr: "جولة في تطبيق التسوّق تجمع بين تسجيل الشاشة وتحريك الأيقونات وخريطة التوصيل في 30 ثانية.",
+      descEn: "A 30-second app tour combining real screen recordings, animated icons and a delivery map.",
+    },
+  ] satisfies PortfolioVideo[],
+};
+
 const playlists = [
   {
     category: "education-ai", id: "",
@@ -99,6 +121,7 @@ const playlists = [
       },
     ] satisfies PortfolioVideo[],
   },
+  motionPlaylist,
   {
     category: "medical",
     id: "PLS-P9fWnrSka2WI_ZtIJ-exxrKFqSDa8q",
@@ -302,6 +325,7 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
     { id: "selected", ar: "مختارات", en: "Selected" },
     { id: "all", ar: "الكل", en: "All" },
     { id: "restaurant-events", ar: "مطاعم وفعاليات", en: "Restaurants & Events" },
+    { id: motionPlaylist.category, ar: motionPlaylist.ar, en: motionPlaylist.en },
     { id: "ai", ar: "ذكاء اصطناعي", en: "AI" },
     { id: "education-ai", ar: "كوكب فضول", en: "Kokab Fodool" },
     { id: "medical", ar: "دينتال موشن", en: "Dental Motion" },
@@ -315,7 +339,7 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
   });
   const visiblePlaylists = filter === "all" || filter === "selected" ? orderedPlaylists : orderedPlaylists.filter((list) => list.category === filter || (filter === "ai" && list.category === "education-ai"));
   const allVideos = orderedPlaylists.flatMap((list) => list.videos.map((video) => ({ video, list })));
-  const selectedIds = ["nAamGmPPysI", "ytTdnO9NSqU", "vv0wjZ2EU3c", "fEfr2kHqQ8o", "YT-rI9n1qRw", "mwaa4vDENBI", "eD2G0v9IdJc", "WKUJDv4LZMs"];
+  const selectedIds = [...featuredReels.map(reel => reel.videoId), "fEfr2kHqQ8o", "YT-rI9n1qRw", "mwaa4vDENBI", "eD2G0v9IdJc", "WKUJDv4LZMs"];
   const selection = [...selectedIds.flatMap(id => { const entry = allVideos.find(item => item.video.id === id); return entry ? [entry] : []; }), ...allVideos.filter(item => !selectedIds.includes(item.video.id))];
   const queue = (filter === "selected" ? selection.slice(0, visibleCount).map(item => item.video) : visiblePlaylists.flatMap(list => list.videos))
     .map(video => viewerEntry(video, lang));
@@ -378,7 +402,7 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
     <main data-contact-page="portfolio" className={`site works-page ${en ? "en" : "ar"}`} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioStructuredData) }} />
       <div className="noise" aria-hidden="true" />
-      <SiteHeader language={initialLanguage} alternatePath={en ? "/works" : "/en/works"} />
+      <SiteHeader language={initialLanguage} alternatePath={`${en ? "/works" : "/en/works"}${playlists.some(list => list.category === filter) ? "#" + filter : ""}`} />
 
       <section className="works-hero">
         <p className="eyebrow">HASSN EDITOR / PORTFOLIO</p>
@@ -422,7 +446,7 @@ export function PortfolioPage({ initialLanguage = "ar" }: { initialLanguage?: "a
         {visiblePlaylists.map((list, n) => (
           <section className="playlist-block" id={list.category} key={list.category}>
             <div className="playlist-heading" key={filter}>
-              <div className="playlist-title"><span>{String(n + 1).padStart(2, "0")}</span><div><p>{list.en}</p><h2>{en ? list.en : list.ar}</h2><small>{en ? list.descEn : list.descAr}</small></div></div>
+              <div className="playlist-title"><span>{String(n + 1).padStart(2, "0")}</span><div><p>{list.en}</p><h2>{list.category === motionPlaylist.category ? <bdi dir="rtl">{list.ar} | <span lang="en" dir="ltr">{list.en} 🎬</span></bdi> : en ? list.en : list.ar}</h2><small>{en ? list.descEn : list.descAr}</small></div></div>
               {list.id && <a className="playlist-button" href={`https://www.youtube.com/playlist?list=${list.id}`} target="_blank" rel="noreferrer" onClick={() => track("youtube_playlist_open", { category: list.category })}>{en ? "View full playlist" : "مشاهدة القائمة كاملة"} <ArrowIcon /></a>}
             </div>
             <div className="portfolio-grid">{list.videos.map((video) => <VideoCard key={video.id} video={video} queue={queue} en={en} category={list.category} categoryLabel={filters.find(item => item.id === list.category)?.[lang] ?? list[lang]} serviceSlug={list.serviceSlug} />)}</div>
