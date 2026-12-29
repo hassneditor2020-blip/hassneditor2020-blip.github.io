@@ -16,8 +16,8 @@ const context = {
   passThroughOnException() {},
 };
 
-test("shows the three user-selected reels after the hero in both languages", async () => {
-  const selected = ["nAamGmPPysI", "ytTdnO9NSqU", "vv0wjZ2EU3c"];
+test("shows the four user-selected reels after the hero in both languages", async () => {
+  const selected = ["nAamGmPPysI", "ytTdnO9NSqU", "vv0wjZ2EU3c", "edQfrC3EvTA"];
   for (const path of ["/", "/en"]) {
     const html = await (await fetchPath(path)).text();
     const featured = html.match(/<section class="featured-reels"[\s\S]*?<\/section>/)?.[0];
@@ -36,7 +36,7 @@ test("shows the three user-selected reels after the hero in both languages", asy
 test("places each selected reel first in its category in both portfolios", async () => {
   for (const path of ["/works", "/en/works"]) {
     const html = await (await fetchPath(path)).text();
-    for (const [category, id] of [["restaurant-events", "nAamGmPPysI"], ["medical", "ytTdnO9NSqU"], ["ads", "vv0wjZ2EU3c"]]) {
+    for (const [category, id] of [["restaurant-events", "nAamGmPPysI"], ["medical", "ytTdnO9NSqU"], ["ads", "vv0wjZ2EU3c"], ["motion-graphics", "edQfrC3EvTA"]]) {
       const section = html.match(new RegExp(`<section class="playlist-block" id="${category}"[\\s\\S]*?</section>`))?.[0];
       assert.ok(section, category);
       assert.equal(section.match(/data-video-id="([^"]+)"/)?.[1], id, `${path}: ${category}`);
