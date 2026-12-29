@@ -189,6 +189,7 @@
 .home-page .home-work-shortcuts { padding-top: 10px; padding-bottom: 76px; }
 .home-page .home-work-shortcuts h2 { margin-bottom: 16px; font-size: 19px; }
 .home-page .home-work-shortcuts > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.home-page .home-work-shortcuts a:last-child:nth-child(7) { grid-column: 1 / -1; }
 .home-page .home-work-shortcuts a { border-color: #393630; border-radius: 2px; background: #131814; color: #dde3d9; }
 .home-page .home-work-shortcuts a:hover { border-color: var(--accent); color: var(--accent); }
 .home-page .kokab-feature {
@@ -964,7 +965,20 @@ body:has(.home-page) .floating-whatsapp:focus-visible {
   .site.home-page .hero { padding-block: 15px 12px; gap: 12px; }
   .home-page .hero-follow .hero-actions > a { font-size: 12px; gap: 5px; }
 }
-.home-page .featured-reel-list .featured-reel-card { border-radius: 14px; }
+.site.home-page .featured-reel-list {
+  grid-template-columns: repeat(var(--reel-count), minmax(0, 1fr));
+}
+@media (min-width: 601px) and (max-width: 959px) {
+  .site.home-page .featured-reel-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.home-page .featured-reel-list .featured-reel-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+}
+.home-page .featured-reel-frame { flex: none; }
+.home-page .featured-reel-copy { display: flex; flex-direction: column; flex: 1; }
+.home-page .featured-reel-actions { margin-top: auto; }
 .home-page .featured-reel-copy h3 { line-height: 1.45; }
 .home-page .featured-reels .featured-all { border-radius: 10px; }
 .home-page .featured-reel-card .featured-reel-number { font-variant-numeric: tabular-nums; }
@@ -980,10 +994,10 @@ body:has(.home-page) .floating-whatsapp:focus-visible {
   .site.home-page .featured-reel-controls { display: flex; gap: 14px; margin: 0 0 12px; }
   .site.home-page .featured-reel-controls button { border-radius: 10px; }
   .site.home-page .featured-reel-controls .reel-timeline {
-    --playhead: 0;
+    --segment-gap: 3px;
     flex: 1 1 auto;
     display: flex;
-    gap: 3px;
+    gap: var(--segment-gap);
     position: relative;
     background: repeating-linear-gradient(90deg,#e9ce903d 0 1px,transparent 1px 6px) center 9px / 100% 5px no-repeat;
   }
@@ -999,7 +1013,8 @@ body:has(.home-page) .floating-whatsapp:focus-visible {
   .reel-timeline button[aria-current]::after { background: linear-gradient(110deg,#f6df9f,#c39b4d); }
   .reel-timeline i {
     position: absolute;
-    inset-inline-start: calc(16.667% + 66.666% * var(--playhead));
+    /* Snap points near each edge are clamped, so track the selected segment. */
+    inset-inline-start: calc((100% + var(--segment-gap)) / var(--reel-count) * (var(--active-reel) + .5) - var(--segment-gap) / 2 - 1px);
     top: 8px;
     height: 26px;
     width: 2px;
@@ -1008,6 +1023,9 @@ body:has(.home-page) .floating-whatsapp:focus-visible {
     pointer-events: none;
   }
   .reel-timeline i::before { content:""; position:absolute; left:-4px; top:-2px; border-top:7px solid #fff4d5; border-inline:5px solid transparent; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .reel-timeline i { transition: inset-inline-start .18s ease; }
 }
 
 /* One lazy image per scene. Both layers share the same URL and crop. */
